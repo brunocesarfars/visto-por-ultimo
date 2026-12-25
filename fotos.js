@@ -30,6 +30,7 @@ const AV={
  desc:svg(`<rect width="200" height="200" fill="#2b2f3a"/><circle cx="100" cy="82" r="34" fill="#4a5060"/><path d="M36 190C40 130 160 130 164 190Z" fill="#4a5060"/>`,'',200,200),
  nada:svg(`<rect width="200" height="200" fill="#0a0b0e"/><ellipse cx="100" cy="100" rx="62" ry="34" fill="none" stroke="#3c414d" stroke-width="5"/><circle cx="100" cy="100" r="16" fill="#3c414d"/>`,'',200,200),
  vertice:svg(`<rect width="200" height="200" fill="#1448d8"/><path d="M50 60L100 150L150 60" fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/><circle cx="100" cy="54" r="12" fill="#ffd34d"/>`,'',200,200),
+ mae:avatar({e:'coque',cab:'#4a4140',pele:'#cf9a78',roupa:'#8c4a55'},'#f0b9a0','#8a4b57'),
  promo:svg(`<rect width="200" height="200" fill="#233b3a"/><path d="M100 44V150M60 150H140M52 70H148M52 70L34 112H70ZM148 70L130 112H166Z" fill="none" stroke="#d9e6df" stroke-width="7" stroke-linejoin="round"/>`,'',200,200)
 };
 const girassol=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${[...Array(12)].map((_,i)=>`<ellipse cx="0" cy="-15" rx="5" ry="11" fill="#ffc42e" transform="rotate(${i*30})"/>`).join('')}<circle r="9" fill="#5a3214"/><circle r="5" fill="#3d200b"/></g>`;
@@ -56,7 +57,7 @@ const FOTOS={
    <g transform="translate(46 8) rotate(-9 420 524)"><rect x="336" y="476" width="172" height="100" fill="#000" opacity=".3" filter="url(#b4)"/><path d="M334 470H506V566L494 576H334Z" fill="#f4eecb"/><g font-family="'Segoe Print','Bradley Hand','Comic Sans MS',cursive" fill="#26324e"><text x="352" y="506" font-size="17">Plataforma 7, 23h.</text><text x="352" y="532" font-size="17">Vem sem celular.</text><text x="452" y="560" font-size="19">— J.</text></g></g>
    <circle cx="264" cy="520" r="128" fill="#000" opacity=".35" filter="url(#b10)"/><circle cx="256" cy="506" r="122" fill="#dfe3df"/><circle cx="256" cy="506" r="92" fill="#c6cdc9"/><circle cx="256" cy="500" r="78" fill="#f2f3ef"/><circle cx="256" cy="500" r="66" fill="#4a2715"/><path d="M214 500Q236 470 256 498T300 490" stroke="#d6a676" stroke-width="13" fill="none" stroke-linecap="round" opacity=".85"/><path d="M330 480q44 6 28 38t-44 14" stroke="#f2f3ef" stroke-width="15" fill="none"/>
    <path d="M600 0V400L380 0Z" fill="#ffdf9e" opacity=".14"/>${VG}`,lg('m',1,'#7a4a2c','#5a3320','#6b3f26'))},
- carro:{t:'IMG_2198',d:'Sábado, 8 de junho, 02:47',leg:'da janela do meu quarto',
+ carro:{t:'IMG_2198',d:'Sábado, 8 de junho, 02:47',leg:'o carro prata, da janela do meu quarto',
   hs:[{x:.545,y:.742,r:.08,p:'carro',cap:'Dá pra ler a placa do carro prata: RVT-4E21. Motor ligado, faróis apagados.'}],
   src:()=>svg(`<rect width="600" height="800" fill="url(#n)"/><rect x="0" y="120" width="190" height="380" fill="#0d1220"/><rect x="210" y="60" width="160" height="440" fill="#0a0f1b"/><rect x="390" y="160" width="230" height="340" fill="#0e1424"/>${janelas(20,150,6,8,91)}${janelas(226,90,5,10,33)}${janelas(408,190,7,7,57)}
    <path d="M0 500H600V800H0Z" fill="#10141d"/><path d="M0 500H600V526H0Z" fill="#1c222e"/>
