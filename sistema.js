@@ -130,8 +130,22 @@ Object.assign(A,{
  cheiaj(){if(document.fullscreenElement){cfg.ch=0;document.exitFullscreen?.()}else{cfg.ch=1;cheia(1,1)}gravar(CC,cfg)}
 });
 
+/* ---------- instalar como aplicativo ---------- */
+let conv=null;const instalado=()=>['standalone','fullscreen'].some(m=>matchMedia(`(display-mode:${m})`).matches&&!document.fullscreenElement)||navigator.standalone===true;
+const botaoInst=()=>window.claude||INST.ja||instalado()?'':'<button class="btn bin" data-a="instalar">Instalar no celular</button>';
+const INST={ja:0};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();conv=e;INST.ja=0;if($('.tit')&&!$('.bin'))titulo()});
+addEventListener('appinstalled',()=>{conv=null;INST.ja=1;document.querySelectorAll('.bin').forEach(e=>e.remove());folhaInst(['Instalado!','Procure o ícone “Visto por último” na tela inicial ou na lista de aplicativos.','Abra por ele para jogar em tela cheia. O progresso continua o mesmo.'])});
+function folhaInst(l){$('.finst')?.remove();const e=document.createElement('div');e.className='finst';e.innerHTML=`<div><img src="icone-192.png" alt=""><h2>${l[0]}</h2><ol>${l.slice(1).map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn ch" data-a="fechainst">Entendi</button></div>`;$('#cel').append(e)}
+A.fechainst=()=>$('.finst')?.remove();
+A.instalar=async()=>{if(conv){const c=conv;conv=null;try{c.prompt();await c.userChoice}catch(e){}return}
+ const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+ if(/Instagram|FBAN|FBAV|WhatsApp|; wv\)/.test(u))return folhaInst(['Abra no navegador','Toque nos três pontinhos desta tela.',`Escolha <b>Abrir no ${ios?'Safari':'Chrome'}</b>.`,'Depois toque em <b>Instalar no celular</b> de novo.']);
+ if(ios)return folhaInst(['Instalar no iPhone','Abra este link no <b>Safari</b>.','Toque no botão <b>Compartilhar</b>, o quadrado com a seta para cima.','Escolha <b>Adicionar à Tela de Início</b> e confirme.']);
+ folhaInst(['Instalar o jogo','Toque nos <b>três pontinhos</b> do navegador.','Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.','Se já estiver instalado, é só abrir pelo ícone.'])};
+
 /* ---------- tela cheia ---------- */
-function cheia(f,av){const d=document.documentElement;if(cfg.ch===0||document.fullscreenElement||(!f&&!cheia.ok))return;if(!av&&!matchMedia('(pointer:coarse)').matches)return;const q=d.requestFullscreen||d.webkitRequestFullscreen;if(!q){if(av)ilha('📱','Tela cheia','Este navegador não permite');return}
+function cheia(f,av){const d=document.documentElement;if(cfg.ch===0||instalado()||document.fullscreenElement||(!f&&!cheia.ok))return;if(!av&&!matchMedia('(pointer:coarse)').matches)return;const q=d.requestFullscreen||d.webkitRequestFullscreen;if(!q){if(av)ilha('📱','Tela cheia','Este navegador não permite');return}
  try{const p=q.call(d,{navigationUI:'hide'});p&&p.catch&&p.catch(()=>{if(av)ilha('📱','Tela cheia','Este navegador não permite')})}catch(e){}}
 document.addEventListener('fullscreenchange',()=>{if(V.length&&V[0][0]==='ajustes')render();if($('#cc').classList.contains('on'))central()});
 
@@ -167,7 +181,7 @@ brilho();barra();
 nuvemLiga();
 
 /* ---------- versão publicada fora do Claude: funciona sem internet e se atualiza sozinha ---------- */
-const VERSAO='202612251854';
+const VERSAO='202612251915';
 if(VERSAO!=='dev'&&!window.claude){
  try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
  const nova=async()=>{try{const v=(await (await fetch('versao.json?_='+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===VERSAO)return;
