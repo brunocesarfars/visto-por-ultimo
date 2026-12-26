@@ -162,7 +162,7 @@ async function nuvemLiga(){try{if(!window.claude?.use)return;const [db,u]=await 
 setInterval(nuvemGrava,15000);document.addEventListener('visibilitychange',()=>{if(document.hidden)nuvemGrava()});
 
 /* ---------- versão publicada fora do Claude: funciona sem internet e se atualiza sozinha ---------- */
-const VERSAO='202612252255';
+const VERSAO='202612260907';
 if(VERSAO!=='dev'&&!window.claude){
  try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
  const nova=async()=>{try{const v=(await (await fetch('versao.json?_='+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===VERSAO)return;

@@ -45,3 +45,14 @@
 .not{border-radius:22px}.ic:active i{filter:brightness(.6);transition:none}.ic i{transition:filter .3s}
 .mapa text{font-size:7.5px}
 .cab .volt span{max-width:118px}
+/* cenas de ameaça */
+.amea{background:#060304;padding:calc(84px + var(--st)) 24px calc(34px + var(--sb));display:flex;flex-direction:column;overflow:hidden}
+.amea>*{position:relative}.amea .fnd{position:absolute;inset:0;background-size:cover;background-position:50% 35%;filter:grayscale(1) brightness(.48) contrast(1.15);animation:amz 26s linear forwards}
+.amea:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#0000 25%,#1a0205cc 95%);pointer-events:none}.amea>*:not(.fnd){z-index:1}
+@keyframes amz{to{transform:scale(1.18)}}
+.amea .dt{margin:0 0 4px;color:#ff8f88;font-size:15px}.amea h2{margin:0;font-size:32px;letter-spacing:-.6px}
+.amea .af{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:14px 0 20px;overflow:hidden;-webkit-mask-image:linear-gradient(#0000,#000 34px)}.amea .af p{margin:0;font-size:21px;line-height:1.32;animation:sur .3s}.amea .af p:not(:last-child){opacity:.5}.amea .af .v{color:#9fc7ff}.amea .af .i{color:#b9b0b1;font-size:17px}
+.amea .ops{display:grid;gap:9px}.amea .btn{margin:0;padding:13px 16px;text-align:left;font-size:17px;background:#ffffff1f}.amea .btn.ch{text-align:center;background:#d8454b;color:#fff}.amea .btn small{display:block;color:#d2c5c6;font-size:14px;margin-top:2px;font-weight:400}
+.amea .rlg{display:block;height:4px;border-radius:4px;background:#ffffff24;margin-top:16px;overflow:hidden}.amea .rlg[hidden]{display:none}.amea .rlg b{display:block;height:100%;width:100%;background:#ff5a52;transition:width .1s linear}
+.itf{background:repeating-linear-gradient(#0b0d0c 0 2px,#111513 2px 4px)}.itf .dt{color:#9fd6b4}.itf .af:before{content:'';flex:none;width:150px;height:150px;margin:auto;border-radius:50%;background:radial-gradient(circle,#0000 42%,#0b0d0c 45%) 0 0/15px 15px,#39433e;box-shadow:0 0 0 10px #1a201d,0 0 60px #9fd6b422;transition:opacity .4s}.toca.itf .af:before{animation:toca 1s infinite}
+.entd>div{max-height:86%;overflow:auto}.entd h3{margin:16px 0 3px;font-size:17px}.entd p{margin:0;color:#c7c7cc;font-size:16px;line-height:1.42}.entd .btn{margin-top:20px;width:100%}

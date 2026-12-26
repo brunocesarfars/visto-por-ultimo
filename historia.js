@@ -10,13 +10,15 @@ Object.assign(CONTATOS,{
  xerox:{n:'Xerox da Neide',full:'Neide Prates',av:'xerox',mudo:1},
  pai:{n:'Pai (?)',full:'Rogério Menezes',av:'pai',mudo:1},
  sandra:{n:'Prof. Sandra',full:'Sandra Queiroz',av:'sandra',mudo:1},
- taina:{n:'Tainá B.',full:'Tainá Barros',av:'taina',mudo:1}
+ taina:{n:'Tainá B.',full:'Tainá Barros',av:'taina',mudo:1},
+ oculto:{n:'Número oculto',full:'sem identificação',av:'desc',mudo:1}
 });
-const CHATS2=['ru','xerox','sandra','pai','vit','taina'];
-const VEJO={vit:()=>S.cap>=1.5,taina:()=>S.cap>=2.5||!!S.chats.taina?.log.length};
+const CHATS2=['oculto','ru','xerox','sandra','pai','vit','taina'];
+const VEJO={xerox:()=>S.cap>=1.5,sandra:()=>S.cap>=1.5,pai:()=>S.cap>=1.5,oculto:()=>!!S.chats.oculto?.log.length,vit:()=>S.cap>=1.5,taina:()=>S.cap>=2.5||!!S.chats.taina?.log.length};
 const chatsV=()=>[...CHATS,...CHATS2.filter(k=>!VEJO[k]||VEJO[k]())];
 
 Object.assign(HIST,{
+oculto:[],
 ru:[['d','segunda, 4 de março'],['t','11:48','Bia|gente criei o grupo oficial do almoço'],['t','11:48','Bia|regra 1: ngm almoça sozinho'],['t','11:50','Caio|regra 2: a lara paga a sobremesa'],['m','11:51','regra 3: o caio sai do grupo'],['t','11:58','Téo|Boa tarde. Qual é a finalidade deste grupo?'],['t','11:58','Bia|téo vc é maravilhoso'],
  ['d','terça, 12 de março'],['t','15:20','Bia|tirei foto da lara rindo na biblioteca. momento histórico'],['m','15:21','APAGA'],['t','15:21','Bia|nunca. vou usar no seu casamento'],['m','15:24','eu nem sabia que eu ria desse jeito'],['t','15:31','Caio|ri sim'],['t','15:32','Téo|Cardápio de amanhã: estrogonofe.'],
  ['d','quarta, 17 de abril'],['m','10:04','ARRUMEI EMPREGO'],['m','10:04','remoto, meio período, 2.900. vou chorar no meio da xerox'],['t','10:05','Bia|AAAAA mereceeee 🌻'],['t','10:09','Caio|boa. faz oq?'],['m','10:10','atendimento. nem entrevista teve kkkk'],['t','10:12','Téo|Nem entrevista?'],['m','10:12','fui indicada né. sou chique'],['t','10:31','Bia|🥲🌻'],
@@ -152,7 +154,7 @@ bia_ver:{k:'bia',q:()=>S.fl.v_bia,dl:6,m:['vc leu','eu apaguei pq o bateria+ cop
  {t:'Eu conto as duas coisas.',cf:10,fx:()=>{S.fl.biaAvisou=1},r:['tá','é justo','é a coisa mais justa q alguém me disse esse ano']},
  {t:'Avisar não apaga o que você fez.',cf:-6,r:['eu sei','eu apaguei a mensagem. o resto não apaga']},
  {t:'Ela leu, Bia. Ela leu e não foi.',cf:14,fx:()=>{S.fl.biaAvisou=1},r:['…','ela leu?','ela leu','(a Bia está digitando há muito tempo)','obrigada']}]},
-vert_c3:{k:'vertice',q:()=>S.cap===3&&S.ded.q8,dl:26,m:['Oi! 😊 Aqui é o Renan. Sem robô desta vez.','Você leu tudo, então vou ser direto. O seu empréstimo entrou na quinta. R$ 11.200, no seu nome.','Eu consigo apagar.','Você devolve o aparelho hoje. A menina aparece amanhã, viva. Todo mundo volta para a sua vida.'],c:[
+vert_c3:{k:'vertice',q:()=>S.cap===3&&S.ded.q8,dl:26,m:['Oi! 😊 Aqui é o Renan. Sem robô desta vez. O número oculto também sou eu.','Você leu tudo, então vou ser direto. O seu empréstimo entrou na quinta. R$ 11.200, no seu nome.','Eu consigo apagar.','Você devolve o aparelho hoje. A menina aparece amanhã, viva. Todo mundo volta para a sua vida.'],c:[
  {t:'Como eu sei que ela está viva?',r:['Não sabe. 😊','Mas pensa assim: eu também não estaria aqui se não quisesse resolver.'],go:'vert_c3b'},
  {t:'Não.',r:['Pensa mais um pouco. Segunda-feira chega para todo mundo.']},
  {t:'O que eu preciso fazer?',r:['Gostei. Pessoa prática.'],go:'vert_c3b'}]},

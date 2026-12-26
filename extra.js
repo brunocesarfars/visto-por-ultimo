@@ -1,6 +1,6 @@
 /* ============ GUIA, ABERTURA, NOTIFICAÇÕES, LINHA DO TEMPO, BUSCA, CAPÍTULOS E TENSÃO ============ */
 const icq=ic=>ic&&ic.startsWith('av:')?AV[ic.slice(3)]:ic, ehImg=u=>u.startsWith('data:')||/^fotos\//.test(u);
-const emailOk=e=>(e.c||1)<=S.cap&&(!e.se||!!e.se());
+const MAILC={psi:1.5,cron:2,leitora:2,livraria:2,biblio:1.5,fw:2.5,bolsa:1.5,jornal:1.5},emailOk=e=>(e.c||MAILC[e.id]||1)<=S.cap&&(!e.se||!!e.se());
 const vaiPara=r=>{if(!r||ocup||!S)return;typeof r==='function'?r():abrir(r[0],...r.slice(1))};
 
 /* ---------- notificações: ficam o bastante para ler e nunca se perdem ---------- */
@@ -45,48 +45,48 @@ const nomeC=k=>k==='desc'?(S.fl.julia?'Júlia':'número desconhecido'):k==='mae'
 const R=(id,t,d,v,sel)=>({id,t,d,v,sel});
 const PF=(p,f,t)=>()=>R(p,t,'Toque no detalhe que brilha.',['galeria',['foto',f]],'#brilho');
 const COLHER={
- bilhete:PF('bilhete','cafe','Descubra quem é “J.” na foto do café'),carro:PF('carro','carro','Veja o carro na foto da janela'),reflexo:PF('reflexo','espelho','Procure o que há atrás da Lara no espelho'),planilha:PF('planilha','planilha','Leia a planilha da Vértice'),linha12:PF('linha12','planilha','Leia a última linha da planilha'),ingresso:PF('ingresso','ingresso','Leia o ingresso antigo'),
- passagem:()=>R('passagem','Descubra para onde a Lara ia','Abra o e-mail da passagem de ônibus.',['email',['mail','passagem']]),
- vaga:()=>R('vaga','Veja o emprego que ofereceram à Lara','Abra o e-mail da Vértice Talentos.',['email',['mail','vaga']]),
- chamada:()=>R('chamada','Ouça quem esperava por ela na terça','Abra o recado do número desconhecido.',['fone',['recado']]),
- diario:()=>R('diario','Leia o que ela escreveu sem dormir','Abra a nota “03:15 e eu acordada”.',['notas',['nota','madru']]),
- placa:()=>R('placa','Descubra de quem é o carro prata','Chegou o resultado da consulta da placa.',['email',['mail','placa']]),
- emprestimo:()=>R('emprestimo','Veja a cobrança no nome da Lara','Abra o e-mail do Banco Meridiano.',['email',['mail','cobranca']]),
- ameaca:()=>R('ameaca','Leia a ameaça que ela recebeu','Está na pasta Spam, sem nome.',['email',['email','1'],['mail','ameaca']]),
- bateria:()=>R('bateria','Descubra o que gasta a bateria','Em Ajustes, abra Bateria e depois Bateria+.',['ajustes',['bateria'],['bmais']]),
- mudas:()=>R('mudas','Veja quem liga e não fala nada','Toque no número 3221-0417.',['fone'],'[data-a="cham:fixo"]')
+ bilhete:PF('bilhete','cafe','Com quem ela ia se encontrar na terça?'),carro:PF('carro','carro','Que carro é esse, parado de madrugada?'),reflexo:PF('reflexo','espelho','Quem estava atrás da Lara no espelho?'),planilha:PF('planilha','planilha','Quem indicava os alunos?'),linha12:PF('linha12','planilha','Quem é o próximo da lista?'),ingresso:PF('ingresso','ingresso','De onde é o telefone que não fala?'),
+ passagem:()=>R('passagem','Para onde ela ia na terça?','Abra o e-mail da passagem de ônibus.',['email',['mail','passagem']]),
+ vaga:()=>R('vaga','Que emprego era esse, sem entrevista?','Abra o e-mail da Vértice Talentos.',['email',['mail','vaga']]),
+ chamada:()=>R('chamada','Quem ficou esperando por ela?','Abra o recado do número desconhecido.',['fone',['recado']]),
+ diario:()=>R('diario','Do que ela tinha medo de madrugada?','Abra a nota “03:15 e eu acordada”.',['notas',['nota','madru']]),
+ placa:()=>R('placa','De quem é o carro prata?','Chegou o resultado da consulta da placa.',['email',['mail','placa']]),
+ emprestimo:()=>R('emprestimo','Por que estão cobrando a Lara?','Abra o e-mail do Banco Meridiano.',['email',['mail','cobranca']]),
+ ameaca:()=>R('ameaca','Alguém ameaçou a Lara naquela noite?','Está na pasta Spam, sem nome.',['email',['email','1'],['mail','ameaca']]),
+ bateria:()=>R('bateria','Como eles sabem tudo o que você faz?','Em Ajustes, abra Bateria e depois Bateria+.',['ajustes',['bateria'],['bmais']]),
+ mudas:()=>R('mudas','Quem liga e não fala nada?','Toque no número 3221-0417.',['fone'],'[data-a="cham:fixo"]')
 };
 const lp=x=>PISTAS[x].n.replace(/[“”]/g,'');
 function passoLigar(id){const d=DEDUCOES.find(x=>x.id===id),p=d.p.find(x=>tem(...x))||d.p[0];if(!tem(...p)){const f=p.find(x=>!tem(x));return (COLHER[f]||COLHER.bilhete)()}
  const s=TELAS._sel,cheia=S.tut<99||(S.nd?.[id]||0)>1,alvo=s&&!p.includes(s)?s:s===p[0]?p[1]:p[0];
- if(!cheia&&s===p[0])return R('lig_'+id,'Responda no quadro: '+d.q,`Qual outra pista completa “${lp(p[0])}”? Escolha, ou toque em “Ver resposta”.`,['quadro'],null);
- return R('lig_'+id,'Responda no quadro: '+d.q,cheia?`Toque em “${lp(p[0])}” e depois em “${lp(p[1])}”.`:`Uma das duas pistas é “${lp(p[0])}”. Qual é a outra?`,['quadro'],$('.demo')?'.demo .btn':(TELAS._aba||'q')!=='q'?'[data-a="aba:q"]':`[data-a="pista:${alvo}"]`)}
+ if(!cheia&&s===p[0])return R('lig_'+id,d.q,`Qual outra pista completa “${lp(p[0])}”? Escolha, ou toque em “Ver resposta”.`,['quadro'],null);
+ return R('lig_'+id,d.q,cheia?`Toque em “${lp(p[0])}” e depois em “${lp(p[1])}”.`:`Uma das duas pistas é “${lp(p[0])}”. Qual é a outra?`,['quadro'],$('.demo')?'.demo .btn':(TELAS._aba||'q')!=='q'?'[data-a="aba:q"]':`[data-a="pista:${alvo}"]`)}
 let foco=null;
 function proximo(){const a=calcular2(0);if(a.id.startsWith('resp_')&&V.length&&foco&&foco!==a.id&&!['msgs'].includes(V[0][0])){const b=calcular2(1);if(b.id===foco)return b}foco=a.id;return a}
-function calcular2(sem){const esp=sem?null:CHATS.find(k=>S.chats[k]?.cur?.f==='esc'),resp=()=>R('resp_'+esp+(S.chats[esp].cur.id),'Responda: '+nomeC(esp)+' está esperando','Leia a conversa e escolha uma resposta.',['msgs',['chat',esp]],'.esc'),
+function calcular2(sem){const esp=sem?null:CHATS.find(k=>S.chats[k]?.cur?.f==='esc'),resp=()=>R('resp_'+esp+(S.chats[esp].cur.id),nomeC(esp).replace(/^./,c=>c.toUpperCase())+' está esperando a sua resposta','Leia a conversa e escolha uma resposta.',['msgs',['chat',esp]],'.esc'),
   q=ids=>{for(const i of ids)if(!S.ded[i])return passoLigar(i)},fim=()=>R('fim'+S.cap,'Encerre o capítulo','Você respondeu tudo por hoje. Toque em “Encerrar o capítulo”.',['quadro'],(TELAS._aba||'q')!=='q'?'[data-a="aba:q"]':'[data-a=fimdia]');
  if(S.aviao&&!(S.fl.n1994&&!S.fl.oculto))return R('aviao','Desligue o modo avião','Com ele ligado, ninguém consegue falar com você.',['ajustes'],'[data-a=aviao]');
  if(S.cap===1){
-  if(!S.visto.mae)return R('vmae','Leia as mensagens da mãe da Lara','Abra Mensagens e toque em “Mãe”.',['msgs',['chat','mae']]);
-  if(!S.feitas.bia1){if(esp==='bia')return R('resp_bia1','Responda à Bia, a melhor amiga','Escolha uma resposta. Ela vai se lembrar.',['msgs',['chat','bia']],'.esc');return R('vbia','Veja quem está escrevendo agora','É a Bia. Abra a conversa dela.',['msgs',['chat','bia']])}
+  if(!S.visto.mae)return R('vmae','Quem é a dona deste celular?','Abra Mensagens e toque em “Mãe”.',['msgs',['chat','mae']]);
+  if(!S.feitas.bia1){if(esp==='bia')return R('resp_bia1','A melhor amiga quer saber quem é você','Escolha uma resposta. Ela vai se lembrar.',['msgs',['chat','bia']],'.esc');return R('vbia','Quem está escrevendo agora?','É a Bia. Abra a conversa dela.',['msgs',['chat','bia']])}
   if(!tem('bilhete'))return COLHER.bilhete();if(!tem('passagem'))return COLHER.passagem();if(!S.ded.q1)return passoLigar('q1');
-  if(esp)return resp();if(!S.fl.maeOuviu)return R('rmae','Ouça o recado da mãe','Ela ligou 31 vezes. Abra o Correio de voz.',['fone',['recado','m2']]);
+  if(esp)return resp();if(!S.fl.maeOuviu)return R('rmae','Quem ligou 31 vezes?','Foi a mãe. Abra o Correio de voz.',['fone',['recado','m2']]);
   return q(['q2','q3'])||(!tem('vaga')?COLHER.vaga():fim())}
  if(S.cap===2){
-  if(!S.feitas.desc2&&!esp)return R('vdesc','Descubra quem é o número desconhecido','Ele vai escrever. Abra a conversa.',['msgs',['chat','desc']]);
+  if(!S.feitas.desc2&&!esp)return R('vdesc','Quem é o número desconhecido?','Ele vai escrever. Abra a conversa.',['msgs',['chat','desc']]);
   if(esp)return resp();if(!S.fl.rec_m3)return R('rm3','Ouça o recado da mãe, das 05:20','Está no Correio de voz, em Ligações.',['fone',['recado','m3']]);
   if(!S.ded.q4||!S.ded.q5)return q(['q4','q5']);if(!tem('ameaca'))return COLHER.ameaca();if(!tem('bateria'))return COLHER.bateria();
-  if(!S.fl.app)return R('app','Decida o que fazer com o espião','Nenhuma das três opções é segura. Escolha uma.',['ajustes',['bateria'],['bmais']],'#bmesc');
+  if(!S.fl.app)return R('app','O que fazer com o espião?','Nenhuma das três opções é segura. Escolha uma.',['ajustes',['bateria'],['bmais']],'#bmesc');
   if(!S.ded.q6)return passoLigar('q6');
-  if(!S.fl.n1994&&!S.fl.viu1994)return R('avo','Descubra o ano em que o filme parou','Olhe a foto do avô da Lara. É a senha da nota trancada.',['galeria',['foto','avo']],'#brilho');
-  if(!tem('nota'))return R('nota','Abra a nota trancada','A senha é o ano da última sessão: 1994.',['notas',['nota','aurora']],'.tecl');
-  if(!tem('julia'))return R('julia','Confira quem é a Júlia','A Lara pesquisou o nome dela no Navegador.',['web',['site','julia']]);
+  if(!S.fl.n1994&&!S.fl.viu1994)return R('avo','Em que ano o filme parou?','Olhe a foto do avô da Lara. É a senha da nota trancada.',['galeria',['foto','avo']],'#brilho');
+  if(!tem('nota'))return R('nota','O que ela trancou com senha?','A senha é o ano da última sessão: 1994.',['notas',['nota','aurora']],'.tecl');
+  if(!tem('julia'))return R('julia','A Júlia está falando a verdade?','A Lara pesquisou o nome dela no Navegador.',['web',['site','julia']]);
   return fim()}
  if(esp)return resp();if(!S.fl.rec_m4)return R('rm4','Ouça o recado da mãe, das 05:55','Está no Correio de voz, em Ligações.',['fone',['recado','m4']]);
  if(!S.ded.q7)return passoLigar('q7');if(!S.ded.q8)return passoLigar('q8');if(!tem('linha12'))return COLHER.linha12();
- if(!S.fl.n1994)return R('nota','Abra a nota trancada','A senha é 1994, o ano da última sessão.',['notas',['nota','aurora']],'.tecl');
- if(!S.fl.oculto){const n=seqPos();return R('seq','Abra o arquivo escondido da Lara',`Passo ${n+1} de 6: ${['ligue o modo avião','desligue o modo avião','ligue o modo avião outra vez','toque no nome do aparelho','toque no nome de novo','toque no nome mais uma vez'][n]}.`,['ajustes'],n<3?'[data-a=aviao]':'[data-a=nome]')}
- if(!tem('arquivo'))return R('arquivo','Ouça o que a Lara deixou gravado','Abra LEIA_ME.aurora em Arquivos.',['arquivos',['oculto']]);
+ if(!S.fl.n1994)return R('nota','O que ela trancou com senha?','A senha é 1994, o ano da última sessão.',['notas',['nota','aurora']],'.tecl');
+ if(!S.fl.oculto){const n=seqPos();return R('seq','O que ela escondeu no próprio celular?',`Passo ${n+1} de 6: ${['ligue o modo avião','desligue o modo avião','ligue o modo avião outra vez','toque no nome do aparelho','toque no nome de novo','toque no nome mais uma vez'][n]}.`,['ajustes'],n<3?'[data-a=aviao]':'[data-a=nome]')}
+ if(!tem('arquivo'))return R('arquivo','O que ela gravou antes de sumir?','Abra LEIA_ME.aurora em Arquivos.',['arquivos',['oculto']]);
  if(!S.ded.q9)return passoLigar('q9');
  if(!tem('batidas'))return R('batidas','Ligue de volta para o 3221-0417','Alguém está do outro lado. Escute até o fim.',['fone'],'[data-a="cham:fixo"]');
  return R('caso','Feche o caso','Diga quem foi, onde ela está e para quem você manda.',['quadro',['caso']])}
@@ -108,7 +108,7 @@ function alvoGuia(p){const c=$('#cel'),at=x=>c.querySelector(x),v=V[V.length-1];
 let gEl=null;const meia=p=>p.id.startsWith('lig_')&&S.tut>=99&&(S.nd?.[p.id.slice(4)]||0)===1;
 function semAlvo(){document.querySelectorAll('.gui').forEach(e=>e.classList.remove('gui'))}
 function guia(){const tut=S&&S.tut<99&&S.fl.desbloq,on=S&&!ocup&&!ESC&&(tut||S.guia);if(!on)return semAlvo();
- const p=proximo();if(tut&&S.ded.q1){S.tut=99;S.guia=0;salvar();semAlvo();agora();ilha('🔎','Você já sabe investigar','Se travar, toque em “Dica”');return}
+ const p=proximo();if(tut&&tem('bilhete','passagem')){S.tut=99;S.guia=0;salvar();semAlvo();agora();ilha('🔎','Você já sabe investigar','Se travar, toque em “Dica”');return}
  if(S.guia&&!tut&&(S.guia!==p.id||Date.now()>(guia.ate||0))){S.guia=0;semAlvo();agora();relHome();return}
  const [el]=alvoGuia(p);
  if(el&&el!==gEl){gEl=el;const r=el.getBoundingClientRect(),R0=el.closest('.rol'),q=R0&&R0.getBoundingClientRect();if(q&&(r.bottom>q.bottom-8||r.top<q.top+8))R0.scrollTop+=r.top+r.height/2-(q.top+q.height*.42)}
@@ -145,7 +145,7 @@ const espiao=()=>S.fl.app!=='removido'&&S.fl.app!=='falso';
 const EVS=[
  ['mae_liga',14,()=>S.cap===1&&S.ded.q2&&!S.feitasL.m1,()=>recebe('mae')],
  ['bplus1',40,()=>S.cap===2&&!S.fl.app&&nPistas(2)>=1,()=>{olhando();aviso('🔋','Bateria+','Você lê rápido.',['ajustes',['bateria'],['bmais']])}],
- ['vigia',16,()=>S.cap===2&&nPistas(2)>=3,()=>{olhando(3200);aviso('✉️','(sem nome)','você não é a Lara',['email',['mail','vigia']])}],
+ ['vigia',16,()=>S.cap===2&&nPistas(2)>=3,()=>{olhando(3200);aviso('✉️','(sem nome)','eu pedi com educação',['email',['mail','vigia']])}],
  ['oculto',18,()=>S.cap===2&&S.ded.q5&&S.feitas.desc2,()=>recebe('oculto')],
  ['apagar',26,()=>S.cap===3&&S.fl.app==='manteve'&&tem('carro')&&S.ded.q7,()=>apagarNaFrente()],
  ['toque3',16,()=>S.cap===3&&S.ded.q8&&!S.ded.q9,()=>{SOM.toc(3);vibrar([90,280,90,280,90]);S.perd.push({n:'3221-0417',k:'fixo',per:1,h:'hoje, '+hora(),d:'Telefone fixo'});aviso('☎️','3221-0417','Tocou três vezes e parou. Três, como sempre.',['fone'])}],

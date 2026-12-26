@@ -77,7 +77,7 @@ Object.assign(COLHER,{
 const _calc2=calcular2;calcular2=function(sem){
  const esp=sem?null:chatsV().find(k=>S.chats[k]?.cur?.f==='esc'),q=ids=>{for(const i of ids)if(!S.ded[i])return passoLigar(i)};
  if(S.aviao&&!(S.fl.n1994&&!S.fl.oculto))return _calc2(sem);
- const resp=()=>R('resp_'+esp+S.chats[esp].cur.id,'Responda: '+CONTATOS[esp].n.split(' (')[0]+' está esperando','Leia a conversa e escolha uma resposta.',['msgs',['chat',esp]],'.esc'),
+ const resp=()=>R('resp_'+esp+S.chats[esp].cur.id,CONTATOS[esp].n.split(' (')[0]+' está esperando a sua resposta','Leia a conversa e escolha uma resposta.',['msgs',['chat',esp]],'.esc'),
   fim=()=>R('fim'+S.cap,'Encerre o capítulo','Você respondeu tudo por hoje. Toque em “Encerrar o capítulo”.',['quadro'],(TELAS._aba||'q')!=='q'?'[data-a="aba:q"]':'[data-a=fimdia]');
  if(S.cap===1.5){if(esp)return resp();if(!tem('grupo'))return COLHER.grupo();return q(['n1','n2','n3'])||fim()}
  if(S.cap===2.5){if(esp)return resp();if(!tem('taina'))return COLHER.taina();if(!tem('patrocinio'))return COLHER.patrocinio();if(!tem('audio_pin'))return COLHER.audio_pin();return q(['p2','p1','p3'])||fim()}
