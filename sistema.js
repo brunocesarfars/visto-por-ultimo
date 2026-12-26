@@ -49,7 +49,7 @@ const REC=new Map();
 const foto1=()=>{if(V.length){const k=V[0][0];REC.delete(k);REC.set(k,{v:V.map(x=>[...x]),h:$('#app').innerHTML})}};
 const rotulo=()=>{const p=V[V.length-2];if(!p)return'';return V.length===2?(APPS[p[0]]||[''])[0]:'Voltar'};
 function abrir(a,...sub){fecharPaineis();foto1();const b=$(`#home .ic[data-k="${a}"] i`),c=$('#cel').getBoundingClientRect(),ap=$('#app');if(b){const q=b.getBoundingClientRect();if(q.left>=c.left&&q.right<=c.right+2)ap.style.setProperty('--ox',(q.left+q.width/2-c.left)+'px'),ap.style.setProperty('--oy',(q.top+q.height/2-c.top)+'px')}
- V=[[a],...sub.filter(Boolean)];const ja=$('#cel').classList.contains('emapp');$('#cel').classList.add('emapp');ap.style.transform='';render();anima(ja?'vai':'abre');if(!cfg.dicaBarra){cfg.dicaBarra=1;gravar(CC,cfg);setTimeout(()=>{if(V.length&&!ocup)ilha('👆','Para voltar ao início','Toque ou deslize a barra de baixo')},2600)}}
+ V=[[a],...sub.filter(Boolean)];const ja=$('#cel').classList.contains('emapp');$('#cel').classList.add('emapp');ap.style.transform='';render();anima(ja?'vai':'abre');}
 const fecharPaineis=()=>{for(const p of['#cc','#nc','#multi']){const e=$(p);if(e.classList.contains('on')){e.classList.remove('on');setTimeout(()=>{if(!e.classList.contains('on'))e.innerHTML=''},260)}}$('#cel').classList.remove('trv')};
 const painel=(id,h)=>{fecharPaineis();const e=$(id);e.innerHTML=h;void e.offsetWidth;e.classList.add('on')};
 const pode=()=>S&&!ocup;
@@ -66,7 +66,7 @@ const relo=()=>`<div class="rdt">${DIAS[S?.cap||1].join(', ')}</div><div class="
 let lant=0;
 
 /* ---------- tela de bloqueio ---------- */
-const FUNDO=()=>`background-image:linear-gradient(#0002,#0005),url('${PAREDE()}')`;
+const FUNDO=()=>`background-image:linear-gradient(#0002,#0005),url('${F('bloqueio')}')`;
 function bloqueio(){pin='';ocup=true;salvar();$('#nots').innerHTML='';
  over(`<div class="tl bloq" style="${FUNDO()}"><div>${relo()}</div><div class="ncl"><div class="not"><img class="av p" src="${foto('nina')}" alt=""><div><b>Aniversário da Nina 🐾</b><span class="qb">17/09. A dona da casa e desta senha.</span></div><time>Lembrete</time></div><div class="not"><span class="em">⏻</span><div><b>Ligado automaticamente</b><span class="qb">Programado para sexta, 19:00</span></div><time>agora</time></div><div class="not"><span class="em">📵</span><div><b>40 chamadas perdidas</b><span class="qb">Mãe (31), Bia, Caio e mais</span></div><time>3 dias</time></div></div>${pebl('subir')}</div>`)}
 const pebl=a=>`<div class="pbl"><button data-a="lanterna" class="${lant?'l':''}" aria-label="Lanterna">${ci('la')}</button><button class="sub" data-a="${a}">Deslize para cima<i></i></button><button data-a="camb" aria-label="Câmera"><svg viewBox="0 0 24 24"><path d="M5 8h3l1.300-2h5.400L16 8h3c.8 0 1.400.6 1.400 1.400v7.200c0 .8-.6 1.400-1.400 1.400H5c-.8 0-1.400-.6-1.400-1.400V9.400C3.600 8.600 4.200 8 5 8zm7 2a3.200 3.200 0 1 0 0 6.400A3.200 3.200 0 0 0 12 10z"/></svg></button></div>`;
@@ -162,7 +162,7 @@ async function nuvemLiga(){try{if(!window.claude?.use)return;const [db,u]=await 
 setInterval(nuvemGrava,15000);document.addEventListener('visibilitychange',()=>{if(document.hidden)nuvemGrava()});
 
 /* ---------- versão publicada fora do Claude: funciona sem internet e se atualiza sozinha ---------- */
-const VERSAO='202612252059';
+const VERSAO='202612252142';
 if(VERSAO!=='dev'&&!window.claude){
  try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
  const nova=async()=>{try{const v=(await (await fetch('versao.json?_='+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===VERSAO)return;
