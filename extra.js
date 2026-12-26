@@ -24,9 +24,8 @@ A.abren=i=>{const z=S.nots[i];fecharPaineis();if(z){S.nots.splice(i,1);vaiPara(z
 const demol=()=>{const m=Math.max(0,Math.round((3-DIAN[S.cap])*1440+420-S.t)),d=m/1440|0,h=(m%1440)/60|0;return (d?d+'d ':'')+h+'h '+String(m%60).padStart(2,'0')+'min'};
 function home(){const H=$('#home');if($('#pags')&&home.s===S&&home.c===S.cap){relHome();icones();return}home.s=S;home.c=S.cap;
  H.innerHTML=`<div id="pags"><div class="pagh">
- <button class="wd wq" data-a="oque"><small>Agora</small><b id="ob"></b><span class="wqb">Dica</span></button>
- <button class="wd wc" data-a="abrir:web:site:cine"><span>Demolição do Cine Aurora</span><b id="dem"></b></button>
- <div class="wds"><button class="wd wt" data-a="abrir:tempo"><b>Serra Clara</b><em>17°</em><span>🌧️<br>Chuva fraca</span></button><button class="wd wf" data-a="abrir:galeria"><img src="${foto('nina')}" alt=""><span>Nina</span></button></div>
+ <div class="wds"><button class="wd wt" data-a="abrir:tempo"><b>Serra Clara</b><em>17°</em><span>🌧️<br>Chuva fraca<br>Máx. 19° Mín. 14°</span></button><button class="wd wf" data-a="abrir:galeria"><img src="${foto('nina')}" alt=""><span>Nina</span></button></div>
+ <div class="wd wl"><button data-a="oque"><i></i><span><b id="ob"></b></span><span class="wqb">Dica</span></button><button data-a="abrir:web:site:cine"><i class="r"></i><span>Demolição do Cine Aurora</span><b id="dem"></b></button></div>
  <div class="grade">${PG1.map(bic).join('')}</div></div>
  <div class="pagh"><button class="wd wa" data-a="abrir:agenda"><span class="wad" id="wad"></span><span id="wev"></span></button><div class="grade">${PG2.map(bic).join('')}</div></div></div>
  <div class="pts"><button class="s" data-a="pagina:0" aria-label="Página 1"></button><button class="busq" data-a="abrir:busca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Buscar</button><button data-a="pagina:1" aria-label="Página 2"></button></div><div class="dock">${DOCK.map(bic).join('')}</div>`;
@@ -89,7 +88,7 @@ function calcular2(sem){const esp=sem?null:CHATS.find(k=>S.chats[k]?.cur?.f==='e
  if(!S.fl.oculto){const n=seqPos();return R('seq','Abra o arquivo escondido da Lara',`Passo ${n+1} de 6: ${['ligue o modo avião','desligue o modo avião','ligue o modo avião outra vez','toque no nome do aparelho','toque no nome de novo','toque no nome mais uma vez'][n]}.`,['ajustes'],n<3?'[data-a=aviao]':'[data-a=nome]')}
  if(!tem('arquivo'))return R('arquivo','Ouça o que a Lara deixou gravado','Abra LEIA_ME.aurora em Arquivos.',['arquivos',['oculto']]);
  if(!S.ded.q9)return passoLigar('q9');
- if(!tem('batidas'))return R('batidas','Ligue de volta para o 3221-0417','Alguém está do outro lado. Escute até o fim.',['fone'],'[data-a="ligar:fixo"]');
+ if(!tem('batidas'))return R('batidas','Ligue de volta para o 3221-0417','Alguém está do outro lado. Escute até o fim.',['fone'],'[data-a="cham:fixo"]');
  return R('caso','Feche o caso','Diga quem foi, onde ela está e para quem você manda.',['quadro',['caso']])}
 const objetivo=()=>proximo().t;
 
@@ -97,11 +96,11 @@ const objetivo=()=>proximo().t;
 /* tudo em uma linha só: o objetivo e, quando pedida, a dica no lugar dele. nada flutua sobre a tela */
 function textoAgora(p){const g=S.tut<99||S.guia===p.id;if(!g||p.sel==='#brilho'&&V.length&&V[V.length-1][0]==='foto')return p.t;return alvoGuia(p)[1]||p.t}
 const botaoDica=p=>S.tut<99?['pulatut','Pular']:S.guia===p.id?(meia(p)?['oque','Ver resposta']:['oque','Ok']):['oque','Dica'];
-function agora(){const e=$('#agora');if(!e)return;const on=S&&V.length&&!ocup;e.classList.toggle('on',!!on);if(!on)return;const p=proximo(),t=textoAgora(p),b=botaoDica(p),k=t+b;if(e.k===k)return;e.k=k;e.innerHTML=`<span><small>${S.guia===p.id&&S.tut>=99?'Dica':'Agora'}</small>${esc(t)}</span><button data-a="${b[0]}">${b[1]}</button>`;$('#cel').style.setProperty('--pb',`calc(${50+Math.max(50,e.offsetHeight)}px + var(--sb))`)}
+function agora(){const e=$('#agora');if(!e)return;const on=S&&V.length&&!ocup;e.classList.toggle('on',!!on);if(!on)return;const p=proximo(),t=textoAgora(p),b=botaoDica(p),k=t+b;if(e.k===k)return;e.k=k;e.innerHTML=`<span><small>${S.guia===p.id&&S.tut>=99?'Dica':'Agora'}</small>${esc(t)}</span><button data-a="${b[0]}">${b[1]}</button>`;$('#cel').style.setProperty('--pb',`calc(${22+Math.max(46,e.offsetHeight)}px + var(--sb))`)}
 function alvoGuia(p){const c=$('#cel'),at=x=>c.querySelector(x),v=V[V.length-1];
  if($('#multi').classList.contains('on')||$('#cc').classList.contains('on')||$('#nc').classList.contains('on'))return[null,''];
  if(!V.length){const pag=PG2.includes(p.v[0])?1:0,pp=$('#pags');if(pp&&!DOCK.includes(p.v[0])&&Math.round(pp.scrollLeft/pp.clientWidth)!==pag)return[at(`[data-a="pagina:${pag}"]`),'Passe para a outra página'];return[at(`#home .ic[data-k="${p.v[0]}"]`),`Abra ${APPS[p.v[0]][0]}`]}
- if(V[0][0]!==p.v[0])return[at('#nav .in'),'Volte ao início: toque na barra branca de baixo'];
+ if(V[0][0]!==p.v[0])return[at('#nav .in'),'Volte ao início pela barra branca de baixo'];
  const cam=[[p.v[0]],...p.v.slice(1)];let i=0;while(i<V.length&&i<cam.length&&V[i].join(':')===cam[i].join(':'))i++;
  if(i<V.length&&i<cam.length||V.length>cam.length)return[at('#nav [data-a=voltar]'),'Volte uma tela'];
  if(i<cam.length)return[at(`#app [data-a="ir:${cam[i].join(':')}"]`),p.d];
