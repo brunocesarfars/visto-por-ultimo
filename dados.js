@@ -62,7 +62,7 @@ const PISTAS={
  alibi:{n:'As quatro entregas',i:'🍕',d:'Às 22:58 de terça o Caio entregava pizza no Bairro Alto, do outro lado da cidade.',c:2,x:1},
  doze:{n:'“12% de bateria”',i:'💬',d:'Bia disse com quanto de bateria Lara saiu de casa. Só quem lia o Bateria+ saberia.',c:3,x:1}
 };
-const N_PISTAS=Object.keys(PISTAS).length;
+let N_PISTAS=Object.keys(PISTAS).length;
 const DEDUCOES=[
  {id:'q1',c:1,q:'O que Lara ia fazer na terça à noite?',p:[['bilhete','passagem']],r:'Encontrar “J.” na plataforma 7 e sair da cidade. Lara não fugiu por impulso. Ela tinha um plano.'},
  {id:'q2',c:1,q:'Ela chegou a embarcar?',p:[['passagem','chamada'],['bilhete','chamada']],r:'Não. Às 23:12 ainda esperavam por ela na rodoviária. Lara sumiu no caminho.'},
@@ -101,9 +101,9 @@ caio1:{k:'caio',q:()=>S.cap==1&&(S.feitas.bia1||S.visto.caio||S.play>80),dl:22,m
  {t:'Alguém que quer achar ela. Me ajuda?',cf:10,r:['…','ta','ngm me pediu ajuda ate agr'],go:'caio2'},
  {t:'Achei o celular dela. Você é o ex?',cf:0,r:['ex','é','esse sou eu'],go:'caio2'},
  {t:'Alguém que leu a briga de vocês na terça.',cf:-8,r:['entao vc ja decidiu','igual todo mundo'],go:'caio2'}]},
-caio2:{k:'caio',m:['a policia ja me chamou 2x','acham q fui eu'],c:[
+caio2:{k:'caio',m:['a policia ja me chamou 2x','acham q fui eu','eu fui embora 18h45. foi a ultima vez q vi ela'],c:[
  {t:'E foi?',cf:-6,r:['n','mas eu deixei ela sozinha aquela noite','entao sei la o q isso faz de mim']},
- {t:'Eu não acho nada ainda. Me conta da terça.',cf:12,r:['fui avisar do carro','ela achou q eu tava seguindo ela','fui embora 18h45. foi a ultima vez q vi ela','tava com a jaqueta verde. e brava']},
+ {t:'Eu não acho nada ainda. Me conta da terça.',cf:12,r:['fui avisar do carro','ela achou q eu tava seguindo ela','ela tava com a jaqueta verde. e brava']},
  {t:'O carro prata. Você viu também, né?',se:()=>tem('carro'),cf:16,r:['VC VIU','mano','eu achei q tava ficando maluco','para la toda noite. farol apagado motor ligado','anotei os dias: 5, 8, 11']}]},
 teo1:{k:'teo',q:()=>S.cap==1&&nPistas()>=2,dl:10,m:['Oi. Desculpa escrever assim.','A Lara aparece online desde as 19h. Ela nunca fica online nesse horário.','Quem está usando o aparelho?'],c:[
  {t:'Achei na rua. Você é amigo dela?',cf:8,r:['Sou monitor do laboratório do jornal.','Amigo… eu gostaria de dizer que sim.'],go:'teo2'},
@@ -356,7 +356,7 @@ const cBat=()=>[{t:'Você sabe quem te entregou?',fx:()=>{S.fl.sabe=1},n:{l:['(u
  {t:'Aguenta. Eu vou mandar ajuda.',n:{l:['(toc.)','(toc. toc. toc. toc.)','V: Calma. Eu ouvi. Eu ouvi você.','(o chiado aumenta. a linha cai.)'],fim:()=>darPista('batidas')}}];
 
 /* ============ CAPÍTULOS E FINAIS ============ */
-const ABERTURA=['Sexta-feira, 14 de junho.','Você volta a pé pela Rua das Acácias. Segunda-feira começa no emprego novo. Pela primeira vez em meses, a semana foi boa.',{im:'achado',x:'Embaixo do banco em frente ao seu prédio, o número 48, alguma coisa acende. Um celular, desligado há dias, acaba de ligar sozinho.'},{im:'cartaz',x:'Você conhece a garota da foto de bloqueio.\nO rosto dela está em todos os postes do bairro.'}];
+const ABERTURA=['Sexta-feira, 14 de junho.','Você volta a pé pela Rua das Acácias. Segunda-feira começa no emprego novo. A vaga apareceu em abril, num papel por baixo da porta, com uma lua desenhada no canto. Pela primeira vez em meses, a semana foi boa.',{im:'achado',x:'Embaixo do banco em frente ao seu prédio, o número 48, alguma coisa acende. Um celular, desligado há dias, acaba de ligar sozinho.'},{im:'cartaz',x:'Você conhece a garota da foto de bloqueio.\nO rosto dela está em todos os postes do bairro.'}];
 /* noites: o celular acende sozinho. h=hora, n=notificações, v=recado falado */
 const NOITE={
  2:()=>[{h:'02:26',n:[['☎️','3221-0417','Chamada perdida']],x:'O celular acende sozinho na sua mesa. Toca uma vez e para.'},{h:'05:20',n:[['av:mae','Mãe ❤️','Recado de voz']],v:MAE_REC.m3.f}],
@@ -370,13 +370,14 @@ const QUEM=[['caio','Caio, o ex'],['teo','Téo, do laboratório'],['desc','Júli
 const ONDE=[['porto','Porto do Sal'],['rodo','Na rodoviária'],['cine','Cine Aurora'],['pred','No próprio prédio']];
 const PARA=[['promo','Promotora Helena Prado',()=>S.fl.promo||tem('nota')],['bia','Bia',()=>1],['caio','Caio',()=>1],['publico','Publicar no perfil da Lara',()=>1]];
 function calcFinal(){const f=S.dec,r=S.risco;
+ if(f.para==='vertice')return['cumplice','vendeu'];
  if(f.onde!=='cine')return['tragico','lugar'];
  if(f.para==='bia')return['tragico','bia'];
  const rk=r+(f.para==='publico'?2:0);
  if(rk>=(S.fl.app==='manteve'?4:5))return['tragico','risco'];
  const provas=S.ded.q7&&S.ded.q8&&tem('arquivo');
  if(f.para==='promo'&&f.quem==='bia'&&provas&&!S.fl.contouCine){
-  if(!S.fl.entregouJulia&&tem('batidas','linha12')&&['caio','teo','desc'].every(k=>S.conf[k]>=LIM_ALIADO))return['secreto',''];
+  if(!S.fl.entregouJulia&&S.fl.escolha!=='calou'&&tem('batidas','linha12')&&['caio','teo','desc'].every(k=>S.conf[k]>=LIM_ALIADO))return['secreto',''];
   return['completa','']}
  return['parcial',f.quem!=='bia'?'culpado':f.para!=='promo'?'canal':'provas']}
 const FINAIS={
