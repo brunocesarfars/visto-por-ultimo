@@ -29,12 +29,12 @@ function barra(){const b=S?S.bat:100,h=S?hora():new Date().toTimeString().slice(
  $('#barra').innerHTML=`<button data-a="nc" aria-label="Notificações">${h}</button><button data-a="cc" aria-label="Central de Controle" class="dir">${S&&S.aviao?'<svg width="17" height="17" viewBox="0 0 24 24" fill="#ff9f0a"><path d="M21 15.500v-1.800l-7.500-4.700V4c0-.8-.7-1.500-1.500-1.500S10.500 3.200 10.500 4v5L3 13.700v1.800l7.500-2.300v5l-2 1.500V21l3.500-1 3.500 1v-1.300l-2-1.500v-5z"/></svg>':'<svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.500" width="3" height="6.500" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1" opacity=".35"/></svg><svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M8.500 2.500c2.300 0 4.400.9 6 2.400l1.200-1.300A10.400 10.400 0 0 0 8.500.8C5.700.8 3.200 1.900 1.300 3.600l1.200 1.300a8.700 8.700 0 0 1 6-2.400z"/><path d="M8.500 6.300c1.300 0 2.500.5 3.400 1.300l1.200-1.300a6.800 6.800 0 0 0-9.200 0l1.200 1.300c.9-.8 2.100-1.300 3.400-1.300z"/><path d="M8.500 11.500l1.900-2.100a2.800 2.800 0 0 0-3.800 0z"/></svg>'}<span class="bat ${b<=20?'baixa':''}"><i style="width:${b}%"></i><b>${b}</b></span></button>`}
 
 /* ---------- vozes gravadas (voz.json) ---------- */
-let PAC=null;const pacote=()=>PAC||(PAC=fetch('voz.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{PAC=null;throw e}));setTimeout(()=>pacote().catch(()=>{}),1500);
+let PAC=null;const pacote=()=>PAC||(PAC=fetch('voz2.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{PAC=null;throw e}));setTimeout(()=>pacote().catch(()=>{}),1500);
 const BUF={};let vAt=null,vN=0,lin=null;
 const buscar=t=>{const v=VOZ[t];if(!v)return null;return BUF[v[0]]||(BUF[v[0]]=pacote().then(p=>AC.decodeAudioData(Uint8Array.from(atob(p[v[0]]),c=>c.charCodeAt(0)).buffer)).catch(()=>{delete BUF[v[0]];return null}))};
 function calar(){vN++;if(vAt){try{vAt.stop()}catch(e){}vAt=null}if(AC)mus.gain.setTargetAtTime(nivel(),AC.currentTime,.4)}
 /* toca a fala e devolve quantos segundos ela dura; tel=1 passa pelo filtro de telefone */
-function falar(t,tel){const v=VOZ[t];if(!v)return 0;calar();audio();if(!AC)return v[1];const n=vN;const p=buscar(t);p&&p.then(b=>{if(!b||n!==vN)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=tel?1.5:1.25;if(tel){const h=AC.createBiquadFilter(),l=AC.createBiquadFilter();h.type='highpass';h.frequency.value=330;l.type='lowpass';l.frequency.value=3300;s.connect(h).connect(l).connect(g)}else s.connect(g);g.connect(mst);mus.gain.setTargetAtTime(nivel()*.35,AC.currentTime,.15);s.onended=()=>{if(vAt===s){vAt=null;mus.gain.setTargetAtTime(nivel(),AC.currentTime,.8)}};s.start();vAt=s});return v[1]}
+function falar(t,tel){const v=VOZ[t];if(!v)return 0;calar();audio();if(!AC)return v[1];const n=vN;const p=buscar(t);p&&p.then(b=>{if(!b||n!==vN)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=tel?1.5:1.25;if(tel){const h=AC.createBiquadFilter(),l=AC.createBiquadFilter();h.type='highpass';h.frequency.value=180;l.type='lowpass';l.frequency.value=5200;s.connect(h).connect(l).connect(g)}else s.connect(g);g.connect(mst);mus.gain.setTargetAtTime(nivel()*.35,AC.currentTime,.15);s.onended=()=>{if(vAt===s){vAt=null;mus.gain.setTargetAtTime(nivel(),AC.currentTime,.8)}};s.start();vAt=s});return v[1]}
 function linha(on){if(!AC)return;if(lin){try{lin.stop()}catch(e){}lin=null}if(on){lin=AC.createBufferSource();lin.buffer=rb;lin.loop=true;const b=AC.createBiquadFilter(),g=AC.createGain();b.type='bandpass';b.frequency.value=1500;b.Q.value=.5;g.gain.value=.09;lin.connect(b).connect(g).connect(mst);lin.start()}}
 const seg2=n=>(n/60|0)+':'+String(Math.round(n%60)).padStart(2,'0'),durVoz=(t,z)=>VOZ[t]?seg2(VOZ[t][1]):z;
 let toq=null;const TOC={};const tocador=(s,fs,ch)=>{const key=ch||(fs===OCULTO?'o':'r');TOC[key]=fs;return `<div class="aud grande" id="tcd"><button data-a="tocar:${key}" aria-label="Ouvir">▶</button>${wave(s)}<small>${seg2(fs.reduce((a,x)=>a+(VOZ[x]?.[1]||3)+.4,0))}</small></div>`;};
@@ -162,7 +162,7 @@ async function nuvemLiga(){try{if(!window.claude?.use)return;const [db,u]=await 
 setInterval(nuvemGrava,15000);document.addEventListener('visibilitychange',()=>{if(document.hidden)nuvemGrava()});
 
 /* ---------- versão publicada fora do Claude: funciona sem internet e se atualiza sozinha ---------- */
-const VERSAO='202612260955';
+const VERSAO='202612261314';
 if(VERSAO!=='dev'&&!window.claude){
  try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
  const nova=async()=>{try{const v=(await (await fetch('versao.json?_='+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===VERSAO)return;
