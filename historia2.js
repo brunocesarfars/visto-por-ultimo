@@ -45,7 +45,7 @@ Object.assign(CENAS,{
  bia_c2v:{k:'bia',q:()=>S.cap===2&&S.feitas.bia_c2&&nPistas(2)>=4,dl:30,m:['posso falar uma coisa nada a ver','minha vó faz bolinho de chuva todo sábado','hj ela fez e separou o da lara','num pratinho com guardanapo por cima'],c:[
   {t:'O que você fez com o pratinho?',cf:8,r:['comi','comi tudo. chorando. na pia','não conta pra ngm']},
   {t:'Sua avó sabe do que aconteceu?',cf:3,r:['sabe que ela sumiu','não sabe de mais nada','ela atende telefone de madrugada achando que é alguém que morreu. não pode saber de mais nada']}]},
- desc25:{k:'desc',q:()=>S.cap===2.5&&nPistas(2.5)>=1,dl:36,m:['não consigo dormir.','sabe o que eu não te contei?','quando eu entreguei o dossiê pra sandra, eu tava com raiva. não era justiça. eu queria que alguém pagasse.','a lara era diferente. ela perguntava se as pessoas queriam aparecer.'],c:[
+ desc25:{k:'desc',q:()=>S.cap===2.5&&nPistas(2.5)>=1,dl:36,m:[{a:'Eu não consigo dormir. Sabe o que eu não te contei?',d:'0:04'},'quando eu entreguei o dossiê pra sandra, eu tava com raiva. não era justiça. eu queria que alguém pagasse.','a lara era diferente. ela perguntava se as pessoas queriam aparecer.'],c:[
   {t:'Raiva também serve.',cf:6,r:['serve pra começar.','pra continuar eu precisei dela.']},
   {t:'Você faria tudo de novo?',cf:4,r:['faria mais cedo.','…','faria com alguém junto.']}]},
  caio25:{k:'caio',q:()=>S.cap===2.5&&nPistas(2.5)>=2,dl:40,m:['to na frente do cine','sei la pq vim. ela gostava daqui','ta tudo lacrado. tem uma placa da construtora','fiquei com a sensacao q tinha alguem olhando. fui embora'],cfAuto:2},

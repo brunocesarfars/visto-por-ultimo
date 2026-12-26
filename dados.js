@@ -87,11 +87,11 @@ const tem=(...a)=>a.every(x=>S.pistas[x]), fl=x=>!!S.fl[x], pf=(k)=>S.conf[k];
 const CENAS={
 /* ---- DIA 1 ---- */
 bia1:{k:'bia',q:()=>S.cap==1&&fl('desbloq'),dl:5,m:['LARA???','meu deus vc ta online','LARA RESPONDE',{x:1},'…não é vc né','quem ta com o celular dela??'],c:[
- {t:'Calma. Achei o aparelho na rua hoje. Quero ajudar.',cf:10,r:['aaaaa obrigada obrigada','achei que era alguém fazendo piada','fizeram piada já, acredita?'],go:'bia2'},
+ {t:'Calma. Achei o aparelho na rua hoje. Quero ajudar.',cf:10,r:['aaaaa obrigada obrigada','achei q era alguem fazendi piada','*fazendo','fizeram piada já, acredita?'],go:'bia2'},
  {t:'Quem é você primeiro?',cf:-4,r:['quem sou EU??','eu sou a pessoa que não dorme há três dias','mas ok. justo.'],go:'bia2'},
  {t:'Sou da família.',cf:-10,r:['que família','eu conheço a família dela TODA','tá. finge que eu acredito'],go:'bia2'}]},
 bia2:{k:'bia',m:['sou a Bia. melhor amiga dela desde a sexta série',{a:'Olha, eu não sei quem você é, mas esse celular é a única coisa que sobrou dela, entendeu? Eu fico vendo se ela aparece online igual uma idiota.',d:'0:12'},'vc achou onde??'],c:[
- {t:'Num banco, na Rua das Acácias.',cf:8,fx:()=>{S.fl.contouRua=1},r:['acácias??','ela nem anda por ali','que estranho','me conta TUDO que vc achar tá? não leva pra polícia ainda, eles só atrapalham']},
+ {t:'Num banco, na Rua das Acácias.',cf:8,fx:()=>{S.fl.contouRua=1},r:['acácias??','ela nem anda por ali','que estarnho','me conta TUDO que vc achar tá? não leva pra polícia ainda, eles só atrapalham']},
  {t:'Prefiro não dizer ainda.',cf:-4,r:['ok…','só não some tb, por favor','e me conta o que vc achar tá? tudo']}]},
 bia3:{k:'bia',q:()=>S.cap==1&&S.feitas.bia2&&(tem('passagem')||tem('bilhete')),dl:14,m:['e aí','achou alguma coisa? QUALQUER coisa'],c:[
  {t:'Ela tinha uma passagem pra Porto do Sal. Terça, 23h30.',cf:12,rk:1,fx:()=>{S.fl.contouOnibus=1},r:['porto do sal???','ela não me falou NADA','ela ia sozinha? tinha alguém junto?',{s:'😭',c:'n aguento'},'obrigada por me contar. de vdd']},
@@ -124,7 +124,7 @@ desc2:{k:'desc',q:()=>S.cap==2,dl:7,ini:()=>{S.fl.julia=1;CONTATOS.desc.n='Júli
  {t:'Desculpa ter desconfiado de você.',cf:10,r:['tudo bem. eu desconfiaria de mim.'],go:'desc3'},
  {t:'Por que você escreveu “eu avisei”?',cf:5,r:['porque eu avisei pra ela sair de casa sem o celular.','e ela me mandou mensagem do celular.'],go:'desc3'},
  {t:'E como eu sei que não é mentira?',cf:0,r:['não sabe.','procura meu nome no navegador dela.'],go:'desc3'}]},
-desc3:{k:'desc',m:['eu fiz a mesma vaga que ela. tenho 14 mil de dívida que nunca vi.','a gente ia entregar tudo pra uma promotora em Porto do Sal.'],c:[
+desc3:{k:'desc',m:[{a:'Eu fiz a mesma vaga que ela. Tenho catorze mil de dívida que eu nunca vi.',d:'0:05'},'a gente ia entregar tudo pra uma promotora em Porto do Sal.'],c:[
  {t:'Você tá segura agora?',cf:14,r:['…','ninguém pergunta isso.','tô. durmo de sapato, mas tô.']},
  {t:'Você tem provas?',cf:4,r:['tenho as minhas. as do resto do pessoal estavam com ela.']},
  {t:'Quem te indicou pra vaga?',cf:8,r:['uma menina, por telefone. voz doce.','nunca disse o nome. só mandou eu pôr um código no formulário.','devia ter desconfiado de uma vaga com código.']}]},
@@ -165,11 +165,11 @@ post_fingiu:{k:'bia',q:()=>S.posts.fingiu,dl:5,m:['que post é esse','vc tá fin
 post_fingiu2:{k:'teo',q:()=>S.posts.fingiu,dl:12,m:['Apaga aquilo, por favor.','A Lara escreve “tô”, não “estou”. Quem a conhece percebe. Quem a persegue também.'],cfAuto:-10},
 com_sei:{k:'desc',q:()=>S.coment.sei,dl:6,m:['“eu sei o que vocês fizeram”','ótimo. agora eles também sabem que você sabe.'],cfAuto:-3},
 /* ---- DIA 3 ---- */
-desc_c3a:{k:'desc',q:()=>S.cap==3&&S.fl.entregouJulia,dl:6,m:['eles vieram na casa da minha tia ontem.','só três pessoas sabiam o meu nome. eu, a Lara e você.','eu tô bem. mas não vou mais dizer onde.','o contato da promotora é Helena Prado. usa. é a única coisa que ainda serve.'],cfAuto:-20,fim:()=>{S.fl.promo=1}},
-desc_c3b:{k:'desc',q:()=>S.cap==3&&!S.fl.entregouJulia,dl:6,m:['hoje eu dormi sem sapato. a noite toda. primeira vez desde abril.','você tem culpa nisso.','falei com a promotora. Helena Prado. ela acredita na gente.','mas precisa de prova: quem indicava os alunos e onde a Lara está.','quando tiver tudo, fecha o caso e manda direto pra ela.'],cfAuto:6,fim:()=>{S.fl.promo=1}},
+desc_c3a:{k:'desc',q:()=>S.cap==3&&jExp(),dl:6,m:['eles vieram na casa da minha tia ontem.','só três pessoas sabiam o meu nome. eu, a Lara e você.','eu tô bem. mas não vou mais dizer onde.','o contato da promotora é Helena Prado. usa. é a única coisa que ainda serve.'],c:[{t:'Fui eu que contei o seu nome à Bia. Me desculpa.',cf:-4,r:['eu sei que foi.','obrigada por não me fazer perguntar.']},{t:'Eu não contei para ninguém.',cf:-20,r:['três pessoas, eu disse.']}],fim:()=>{S.fl.promo=1}},
+desc_c3b:{k:'desc',q:()=>S.cap==3&&!jExp(),dl:6,m:[{a:'Hoje eu dormi sem sapato. A noite toda. Primeira vez desde abril.',d:'0:05'},'você tem culpa nisso.','falei com a promotora. Helena Prado. ela acredita na gente.','mas precisa de prova: quem indicava os alunos e onde a Lara está.','quando tiver tudo, fecha o caso e manda direto pra ela.'],cfAuto:6,fim:()=>{S.fl.promo=1}},
 desc_perto:{k:'desc',q:()=>S.cap==3&&S.fl.app!=='removido'&&S.fl.app!=='falso',dl:25,m:['tem um carro prata na Rua das Acácias.','sai da janela.']},
 caio_falso:{k:'caio',q:()=>S.cap==3&&S.fl.app==='falso',dl:20,m:['mano','o carro prata ta parado na rodoviaria desde cedo','o cara ta la sentado olhando pro nada','foi vc?? kkkk genio'],cfAuto:8},
-desc_seg:{k:'desc',q:()=>S.cap==3&&S.conf.desc>=LIM_ALIADO&&!S.fl.entregouJulia,dl:16,m:['eu gravei a ligação da recrutadora. nunca mostrei pra ninguém.',{a:'(voz de menina, animada) “Oi, linda! É da Vértice! Ó, eu também tava com medo no começo, tá? Mas é super de boa. Minha melhor amiga já vai entrar também. Confia, flor.”',d:'0:11'},'“minha melhor amiga já vai entrar também.”','isso foi três dias antes da Lara mandar os documentos.'],fim:()=>darPista('voz')},
+desc_seg:{k:'desc',q:()=>S.cap==3&&S.conf.desc>=LIM_ALIADO&&!jExp(),dl:16,m:['eu gravei a ligação da recrutadora. nunca mostrei pra ninguém.',{a:'(voz de menina, animada) “Oi, linda! É da Vértice! Ó, eu também tava com medo no começo, tá? Mas é super de boa. Minha melhor amiga já vai entrar também. Confia, flor.”',d:'0:11'},'“minha melhor amiga já vai entrar também.”','isso foi três dias antes da Lara mandar os documentos.'],fim:()=>darPista('voz')},
 teo_c3:{k:'teo',q:()=>S.cap==3,dl:14,m:['Bom dia. O backup da nuvem terminou, eu deixei programado.','Tem três fotos que a Lara apagou na terça à noite. Olha com calma. E amplia.','O arquivo dela também abre hoje. A nota trancada explica como chegar nele.'],cfAuto:2},
 bia_c3a:{k:'bia',q:()=>S.cap==3&&S.conf.bia>=50,dl:30,m:['hoje faz cinco dias','fico pensando nela sozinha','saiu de casa com 12% de bateria, tadinha, nem se quisesse ela conseguia me ligar'],fim0:()=>{if(tem('ameaca'))darPista('doze')},c:[
  {t:'Como você sabe quanto tinha de bateria?',cf:-14,rk:1,r:['oi?','…ela sempre sai sem bateria','é modo de falar','por que vc tá me tratando assim']},
@@ -195,7 +195,7 @@ mae3:{k:'mae',q:()=>S.cap==3&&S.ded.q8,dl:10,m:['Não sei explicar, mas hoje eu 
 caio_m:{k:'caio',q:()=>S.cap==1&&S.feitas.caio2&&nPistas()>=5,dl:14,m:['achou alguma coisa de terca?',{ap:'pq eu passei na rodoviaria e'},'nd. esquece'],c:[
  {t:'O que você apagou?',cf:-4,r:['nada','escrevi errado','to sem dormir']},
  {t:'Eu vi. Quando quiser contar, eu tô aqui.',cf:9,r:['…','vc é estranho','no bom sentido eu acho']}]},
-jul_bone:{k:'desc',q:()=>S.cap==2&&S.feitas.desc3,dl:12,m:['lembrei de uma coisa.','tinha um cara de boné na rodoviária. moto vermelha. 23:20, mais ou menos.','ele olhava dentro dos ônibus. janela por janela.'],c:[
+jul_bone:{k:'desc',q:()=>S.cap==2&&S.feitas.desc3,dl:12,m:[{a:'Lembrei de uma coisa. Tinha um cara de boné na rodoviária. Moto vermelha. Umas onze e vinte, mais ou menos.',d:'0:08'},'ele olhava dentro dos ônibus. janela por janela.'],c:[
  {t:'Acho que eu sei quem é.',cf:3,r:['então toma cuidado com ele.']},
  {t:'Ele parecia com raiva ou com medo?',cf:8,r:['…','com medo.','eu nunca tinha pensado nisso.']}]},
 caio_rod:{k:'caio',q:()=>S.cap==2&&S.feitas.jul_bone,dl:12,m:['a policia voltou aqui','perguntaram pq eu menti sobre terca','a bia contou pra eles q eu tava na rodoviaria'],c:[
@@ -293,7 +293,7 @@ const LEMBRANCA=[
 ];
 /* ============ LIGAÇÕES ============ */
 const CHAMADAS=[
- {id:'f3',n:'3221-0417',k:'fixo',h:'hoje, 18:02',per:1,d:'Telefone fixo'},{id:'f2',n:'3221-0417',k:'fixo',h:'qui 13, 21:15',per:1,d:'Telefone fixo'},{id:'mae',n:'Mãe',h:'qui 13, 07:40',per:1,d:'31 chamadas'},{id:'f1',n:'3221-0417',k:'fixo',h:'qua 12, 02:26',per:1,d:'Telefone fixo'},
+ {id:'f3',n:'3221-0417',k:'fixo',h:'sex 14, 18:02',per:1,d:'Telefone fixo'},{id:'f2',n:'3221-0417',k:'fixo',h:'qui 13, 21:15',per:1,d:'Telefone fixo'},{id:'mae',n:'Mãe',h:'qui 13, 07:40',per:1,d:'31 chamadas'},{id:'f1',n:'3221-0417',k:'fixo',h:'qua 12, 02:26',per:1,d:'Telefone fixo'},
  {id:'j',n:'Desconhecido',k:'desc',h:'ter 11, 23:12',per:1,d:'Deixou um recado',vm:1},{id:'b2',n:'Bia 🌻',k:'bia',h:'ter 11, 22:46',per:1,d:'Celular'},{id:'b1',n:'Bia 🌻',k:'bia',h:'ter 11, 22:35',per:1,d:'Celular'},{id:'c1',n:'Caio (não atender)',k:'caio',h:'ter 11, 18:30',per:1,d:'4 chamadas'},{id:'t1',n:'Téo Lab Jornal',k:'teo',h:'seg 10, 13:05',d:'2 min'}
 ];
 /* nó de ligação: {l:[falas], c:[{t,cf,rk,fx,n:nó}]}  prefixo V: = você */
@@ -329,7 +329,7 @@ const LIGAR={
    {t:'Obrigado por ter guardado isso.',cf:8,n:{l:['Ela teria feito o mesmo por qualquer um.','Quando acabar, eu conto à polícia o meu pedaço. Prometi.']}},
    {t:'Por que você não falou antes?',cf:-3,n:{l:['Porque eu sou covarde devagar. Ela é corajosa depressa.']}}]},
  desc:()=>!S.fl.julia?{id:'d1',l:['(chama uma vez)','(alguém atende e não fala)','V: Alô? Eu tô com o celular da Lara.','(uma respiração curta. feminina.)','(desliga)']}
-  :S.fl.entregouJulia&&S.cap==3?{id:'dx',l:['O número chamado está desligado ou fora da área de cobertura.']}
+  :jExp()&&S.cap==3?{id:'dx',l:['O número chamado está desligado ou fora da área de cobertura.']}
   :{id:'d'+S.cap,l:['Fala baixo. Eu tô num ônibus.','V: Como foi a terça, do seu lado?','Eu cheguei dez e meia. O carro prata já tava lá. Na rodoviária.','Alguém contou pra eles. E eu nunca disse o horário pra ninguém além da Lara.'],c:[
    {t:'Ela pode ter visto o carro e desistido.',cf:6,n:{l:['É o que eu repito pra mim.','Então ela tá em algum lugar que só ela conhece.']}},
    {t:'Pra quem a Lara contaria?',cf:4,n:{l:['Pra pessoa em quem ela mais confia. É sempre assim, né.']}}]},
@@ -364,20 +364,22 @@ const NOITE={
 };
 const TROCA={
  2:{t:'Dia 2',s:'Sábado, 15 de junho',x:()=>['A mãe da Lara fez bolo para uma casa vazia.',S.fl.contouOnibus?'Ontem você contou à Bia sobre o ônibus. Pareceu a coisa certa.':'Ontem você quase contou a alguém o que descobriu. Quase.','Lara não fugiu. Ela tinha hora, plataforma e alguém esperando. E um carro prata esperando também.']},
- 3:{t:'Dia 3',s:'Domingo, 16 de junho',x:()=>[S.fl.escolha==='avisou'?'O Téo e a avó saíram pelos fundos a tempo. Mas agora eles sabem que você vê tudo. E estão com pressa.':'Ninguém percebeu você. O Téo escreveu mais duas vezes ontem. Depois parou.',S.fl.entregouJulia?'Você contou o nome da Júlia para uma pessoa só. Hoje de manhã, o telefone dela não chama mais.':'A Júlia ainda está segura. Só três pessoas sabem o nome dela.','Amanhã, às sete da manhã, as máquinas chegam ao Cine Aurora. Falta uma noite.']}
+ 3:{t:'Dia 3',s:'Domingo, 16 de junho',x:()=>[S.fl.escolha==='avisou'?'O Téo e a avó saíram pelos fundos a tempo. Mas agora eles sabem que você vê tudo. E estão com pressa.':'Ninguém percebeu você. O Téo escreveu mais duas vezes ontem. Depois parou.',jExp()?'Você contou o nome da Júlia para uma pessoa só. Hoje de manhã, o telefone dela não chama mais.':S.fl.reparou?'Um carro prata parou na porta da tia da Júlia. A casa estava vazia. Você avisou a tempo.':'A Júlia ainda está segura. Só três pessoas sabem o nome dela.','Amanhã, às sete da manhã, as máquinas chegam ao Cine Aurora. Falta uma noite.']}
 };
 const QUEM=[['caio','Caio, o ex'],['teo','Téo, do laboratório'],['desc','Júlia'],['bia','Bia, a melhor amiga'],['nsei','Não tenho certeza']];
 const ONDE=[['porto','Porto do Sal'],['rodo','Na rodoviária'],['cine','Cine Aurora'],['pred','No próprio prédio']];
 const PARA=[['promo','Promotora Helena Prado',()=>S.fl.promo||tem('nota')],['bia','Bia',()=>1],['caio','Caio',()=>1],['publico','Publicar no perfil da Lara',()=>1]];
+/* o nome da Júlia só a põe em risco se saiu do celular e ninguém a avisou */
+const jExp=()=>!!S.fl.entregouJulia&&!S.fl.reparou&&!S.fl.cort_julia,cineV=()=>!!S.fl.contouCine&&!S.fl.cort_cine;
 function calcFinal(){const f=S.dec,r=S.risco;
  if(f.para==='vertice')return['cumplice','vendeu'];
  if(f.onde!=='cine')return['tragico','lugar'];
  if(f.para==='bia')return['tragico','bia'];
  const rk=r+(f.para==='publico'?2:0);
- if(rk>=(S.fl.app==='manteve'?4:5))return['tragico','risco'];
+ if(rk>=(S.fl.app==='manteve'&&!S.fl.contra?4:5))return['tragico','risco'];
  const provas=S.ded.q7&&S.ded.q8&&tem('arquivo');
- if(f.para==='promo'&&f.quem==='bia'&&provas&&!S.fl.contouCine){
-  if(!S.fl.entregouJulia&&S.fl.escolha!=='calou'&&tem('batidas','linha12')&&['caio','teo','desc'].every(k=>S.conf[k]>=LIM_ALIADO))return['secreto',''];
+ if(f.para==='promo'&&f.quem==='bia'&&provas&&!cineV()){
+  if(!jExp()&&S.fl.escolha!=='calou'&&tem('batidas','linha12')&&['caio','teo','desc'].every(k=>S.conf[k]>=LIM_ALIADO))return['secreto',''];
   return['completa','']}
  return['parcial',f.quem!=='bia'?'culpado':f.para!=='promo'?'canal':'provas']}
 const FINAIS={

@@ -8,8 +8,8 @@ Object.assign(FOTOS,{
  biblio:{t:'IMG_1742',d:'Terça, 12 de março, 15:19',leg:'essa ninguém vai ver.',hs:[{x:.5,y:.42,r:.16,p:'bibliofoto',req:'grupo',cap:'Rindo, numa biblioteca. É a foto do link do Marcos. A Lara nunca publicou.'}],src:()=>F('biblio')},
  festa:{t:'IMG_2117',d:'Terça, 28 de maio, 20:15',leg:'dezenove velas, cabiam cinco',hs:[{x:.79,y:.57,r:.1,cap:'A Bia não tira a pulseira nem para soprar as velas.'}],src:()=>F('festa')},
  janela:{t:'IMG_2199',d:'Sábado, 8 de junho, 03:20',leg:'se eu dormir ele vem. se eu não dormir ele também vem.',hs:[],src:()=>F('janela')},
- teto:{t:'IMG_2215',d:'Hoje, 23:51',leg:'câmera frontal',hs:[{x:.5,y:.4,r:.3,p:'camera',cap:'É o seu teto. A câmera da frente disparou sozinha, em cima da sua mesa, às 23:51. Você não tocou nele.'}],src:()=>F('teto')},
- rua48:{t:'IMG_2216',d:'Hoje, 00:37 · recebida por Bateria+',leg:'sem legenda',hs:[{x:.4,y:.4,r:.3,cap:'Rua das Acácias, vista da calçada do outro lado. A janela fechada, ao lado do lampião, é a sua.',flag:'viuRua48'}],src:()=>F('rua48')}
+ teto:{t:'IMG_2215',get d(){const h=S&&S.fl.hTeto||'23:51';return (h<'12'?'Sábado, 15':'Sexta, 14')+' de junho, '+h},leg:'câmera frontal',hs:[{x:.5,y:.4,r:.3,p:'camera',get cap(){return `É o seu teto. A câmera da frente disparou sozinha, em cima da sua mesa, às ${S&&S.fl.hTeto||'23:51'}. Você não tocou nele.`}}],src:()=>F('teto')},
+ rua48:{t:'IMG_2216',get d(){return 'Domingo, 16 de junho, '+(S&&S.fl.hRua||'23:20')+' · recebida por Bateria+'},leg:'sem legenda',hs:[{x:.4,y:.4,r:.3,cap:'Rua das Acácias, vista da calçada do outro lado. A janela fechada, ao lado do lampião, é a sua.',flag:'viuRua48'}],src:()=>F('rua48')}
 });
 FOTOS.planilha.hs.push({x:.72,y:.772,r:.12,p:'lua',req:'batidas',cap:'Linha 12, coluna “indicador”: LUA-01. Não é girassol.'});
 FOTOS.planilha.hs[0].cap='“INDICADOR: GIRASSOL-07”. O mesmo código em onze linhas. Alguém de dentro indicava os alunos.';
@@ -23,7 +23,7 @@ A.confr=id=>{TELAS._vs=id;TELAS._vm='Escolha a pista que desmente esta frase.';r
 A.prova=(id,p)=>{const v=VERSOES.find(x=>x.id===id);if(v.p.includes(p)){S.fl['v_'+id]=1;TELAS._vs=null;TELAS._vm=`<b style="color:var(--teal)">Não bate.</b> ${v.ok}`;SOM.fio();vibrar(60);S.escolhas++}else{SOM.err();TELAS._vm=`“${PISTAS[p].n}” não desmente isso.`}salvar();render()};
 
 /* ---------- gravações ---------- */
-const _arq=TELAS.arquivos;TELAS.arquivos=()=>_arq().replace('<p class="q" style="padding:16px">',`<h3 class="sec">Gravador</h3>${Object.entries(DIARIOS).filter(([,d])=>d.c<=S.cap).map(([k,d])=>`<button class="lin ${S.fl['ouv_'+k]?'':'nl'}" data-a="ir:diario:${k}"><span class="mio"><b>${S.fl['ouv_'+k]?'':'● '}🎙️ ${d.t}</b><span>${d.h}</span></span><span class="hr">▶</span></button>`).join('')}${S.cap>=2.5?`<button class="lin ${S.pistas.audio_pin?'':'nl'}" data-a="ir:grav"><span class="mio"><b>${S.pistas.audio_pin?'':'● '}⏺️ esqueci ligado</b><span>domingo, 9 de junho, 03:41</span></span><span class="hr">▶</span></button>`:''}<p class="q" style="padding:16px">`);
+const _arq=TELAS.arquivos;TELAS.arquivos=()=>_arq().replace('<p class="q" style="padding:16px">',`<h3 class="sec">Gravador</h3>${Object.entries(DIARIOS).filter(([,d])=>d.c<=S.cap).map(([k,d])=>`<button class="lin ${S.fl['ouv_'+k]?'':'nl'}" data-a="ir:diario:${k}"><span class="mio"><b>${S.fl['ouv_'+k]?'':'● '}🎙️ ${d.t}</b><span>${d.h}</span></span><span class="hr">${seg2(d.v.reduce((a,x)=>a+(VOZ[x]?.[1]||3)+.4,0))} ▶</span></button>`).join('')}${S.cap>=2.5?`<button class="lin ${S.pistas.audio_pin?'':'nl'}" data-a="ir:grav"><span class="mio"><b>${S.pistas.audio_pin?'':'● '}⏺️ esqueci ligado</b><span>domingo, 9 de junho, 03:41</span></span><span class="hr">▶</span></button>`:''}<p class="q" style="padding:16px">`);
 TELAS.diario=k=>{const d=DIARIOS[k];S.fl['ouv_'+k]=1;return cab(d.t,{v:1,s:d.h})+`<div class="rol"><div class="pag">${tocador(d.t,d.v,k)}${d.v.map((x,i)=>`<p data-v="${i}" style="font-size:18px;line-height:1.5">“${x}”</p>`).join('')}</div></div>`};
 let grT=[];const SOMG={resp(){ruido(1.6,420,.22);ruido(1.8,300,.16,2)},passo(){[0,.62,1.25].forEach(q=>{bip(64,.13,'sine',.26,fxg,q,40);ruido(.07,260,.6,q)})},pin(){[0,.17,.33,.5].forEach(q=>{ruido(.03,2900,.6,q);bip(1300,.03,'sine',.03,fxg,q)})},conta(){for(let i=0;i<9;i++)bip(2600+Math.random()*2100,.07,'sine',.035,fxg,i*.07+Math.random()*.05)},pano(){ruido(.9,900,.55);ruido(.8,600,.5,.7)},nada(){}};
 TELAS.grav=()=>{const r=S.gravR||{},fim=GRAVQ.every((_,i)=>r[i]===GRAVQ[i].c);if(fim)darPista('audio_pin');return cab('esqueci ligado',{v:1,s:'domingo, 9 de junho, 03:41 · 0:29'})+`<div class="rol"><div class="pag"><div class="aud grande" id="gvd"><button data-a="gtoca" aria-label="Ouvir">▶</button>${wave('esqueci ligado domingo')}<small>0:29</small></div><ul class="gls" id="gls">${GRAV.map(g=>`<li>${S.fl.ouviuG?g[1]:'…'}</li>`).join('')}</ul></div>${S.fl.ouviuG?GRAVQ.map((g,i)=>`<h3 class="sec">${g.q}</h3><div class="ops2">${g.o.map((o,j)=>`<button class="op ${r[i]===j?(j===g.c?'s':'nao'):''}" data-a="gresp:${i}:${j}" ${r[i]===g.c?'disabled':''}>${o}</button>`).join('')}</div>`).join(''):'<p class="q" style="padding:4px 18px">Ouça até o fim, de preferência com fone.</p>'}${fim?'<p class="avs">A Lara dormiu fora naquela noite. Quem estava no quarto?</p>':''}</div>`};
@@ -55,8 +55,8 @@ A.venda=v=>{if(v==='1'){fecharOver();S.rasc={quem:'nsei',onde:'pred',para:'verti
 
 /* ---------- acontecimentos dos capítulos novos ---------- */
 EVS.push(
- ['camera',22,()=>S.cap===1.5&&(tem('grupo')||tem('bolsa')),()=>{olhando(3200);aviso('📷','Câmera','Nova foto salva. IMG_2215',['galeria',['foto','teto']])}],
- ['rua48',30,()=>S.cap===2.5&&nPistas(2.5)>=1,()=>{olhando(3200);aviso('📷','Bateria+','Uma foto foi compartilhada com você.',['galeria',['foto','rua48']])}],
+ ['camera',22,()=>S.cap===1.5&&(tem('grupo')||tem('bolsa')),()=>{S.fl.hTeto=hora();olhando(3200);aviso('📷','Câmera','Nova foto salva. IMG_2215',['galeria',['foto','teto']])}],
+ ['rua48',30,()=>S.cap===2.5&&nPistas(2.5)>=1,()=>{S.fl.hRua=hora();olhando(3200);aviso('📷','Bateria+','Uma foto foi compartilhada com você.',['galeria',['foto','rua48']])}],
  ['oculto2',16,()=>S.cap===2.5&&nPistas(2.5)>=2&&S.fl.ev_rua48,()=>recebe('oculto')],
  ['rec_bia',9,()=>S.cap===3&&S.ded.q8,()=>{S.fl.bia_rec=1;aviso('☁️','Backup da nuvem','2 mensagens apagadas foram restauradas na conversa com a Bia.',['msgs',['chat','bia']])}],
  ['ru_bia',45,()=>S.cap===3&&S.fl.v_bia,()=>{chat('ru').log.push(['s',hora(),'Bia saiu do grupo']);chat('ru').nl++;salvar();icones();if(V.length&&V[0][0]==='msgs')render()}],
@@ -75,7 +75,7 @@ Object.assign(COLHER,{
  curriculo:()=>R('curriculo','Descubra quem é LUA-01','A Lara trabalhava numa xerox. Leia o dia 17 de abril.',['msgs',['chat','xerox']])
 });
 const _calc2=calcular2;calcular2=function(sem){
- const esp=sem?null:chatsV().find(k=>S.chats[k]?.cur?.f==='esc'),q=ids=>{for(const i of ids)if(!S.ded[i])return passoLigar(i)};
+ const esp=sem?null:chatsV().find(k=>!LEVE.includes(k)&&S.chats[k]?.cur?.f==='esc'),q=ids=>{for(const i of ids)if(!S.ded[i])return passoLigar(i)};
  if(S.aviao&&!(S.fl.n1994&&!S.fl.oculto))return _calc2(sem);
  const resp=()=>R('resp_'+esp+S.chats[esp].cur.id,CONTATOS[esp].n.split(' (')[0]+' está esperando a sua resposta','Leia a conversa e escolha uma resposta.',['msgs',['chat',esp]],'.esc'),
   fim=()=>R('fim'+S.cap,'Encerre o capítulo','Você respondeu tudo por hoje. Toque em “Encerrar o capítulo”.',['quadro'],(TELAS._aba||'q')!=='q'?'[data-a="aba:q"]':'[data-a=fimdia]');

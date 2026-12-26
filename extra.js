@@ -6,14 +6,14 @@ const vaiPara=r=>{if(!r||ocup||!S)return;typeof r==='function'?r():abrir(r[0],..
 /* ---------- notificações: ficam o bastante para ler e nunca se perdem ---------- */
 const chaveR=r=>r&&r[r.length-1]?[].concat(r[r.length-1]).join(':'):'';
 function notif(ic,t,x,r,cls=''){if(cls==='pst')return ilha(ic,t,x,r);const n=$('#nots');
- if(S&&r){const k=chaveR(r)+t;S.nots=[{ic,t,x,r,h:hora()},...S.nots.filter(z=>chaveR(z.r)+z.t!==k)].slice(0,20)}
+ if(S&&r){const k=chaveR(r)+t;S.nots=[{ic,t,x,r,h:hora()},...S.nots.filter(z=>chaveR(z.r)+z.t!==k)].slice(0,40)}
  let e=[...n.children].find(o=>o.dataset.t===t&&!o.classList.contains('sai'));const u=icq(ic),m=`${ehImg(u)?`<img class="av p" src="${u}" alt="">`:`<span class="em">${u}</span>`}<div><b>${esc(t)}</b><span>${esc(x)}</span></div><time>agora</time>`;
  if(!e){while(n.children.length)n.firstChild.remove();e=document.createElement('button');e.className='not';e.dataset.t=t;n.append(e);
   const sai=()=>{if(e.classList.contains('sai'))return;e.classList.add('sai');setTimeout(()=>e.remove(),240)};e._sai=sai;e.onpointerdown=ev=>{clearTimeout(e._t);e._p=[ev.clientX,ev.clientY];try{e.setPointerCapture(ev.pointerId)}catch(x){}};
   const abre=()=>{if(e._f)return;e._f=1;sai();vaiPara(e._r)};e.onclick=ev=>{ev.stopPropagation();abre()};
   /* vale ao soltar o dedo, mesmo que o texto tenha mudado no meio do toque; deslizar para cima dispensa */
   e.onpointerup=ev=>{const p=e._p;e._p=null;if(!p)return;const dy=ev.clientY-p[1];if(dy<-24)return sai();if(Math.hypot(ev.clientX-p[0],dy)<16)setTimeout(abre,30)}}
- e.innerHTML=m;e._r=r;e._f=0;clearTimeout(e._t);e._t=setTimeout(e._sai,9000)}
+ e.innerHTML=m;e._r=r;e._f=0;clearTimeout(e._t);e._t=setTimeout(e._sai,/^(☁️|🗝️|📝|🔗|🔋|🗑️)/.test(ic)?20000:11000)}
 function lidas(){if(!S||!V.length)return;const top=V[V.length-1].join(':'),n=S.nots.length;S.nots=S.nots.filter(z=>chaveR(z.r)!==top);if(S.nots.length!==n)salvar()}
 const linN=(z,i)=>{const u=icq(z.ic);return `<button class="not" data-a="abren:${i}">${ehImg(u)?`<img class="av p" src="${u}" alt="">`:`<span class="em">${u}</span>`}<div><b>${esc(z.t)}</b><span class="qb">${esc(z.x)}</span></div><time>${z.h}</time></button>`};
 const listaN=()=>S&&S.nots.length?S.nots.map(linN).join(''):'<p class="q" style="text-align:center">Nenhuma notificação pendente</p>';
@@ -34,14 +34,14 @@ function home(){const H=$('#home');if($('#pags')&&home.s===S&&home.c===S.cap){re
  const f=e=>{if(!g)return;const d=e.clientX-g.x,m=g.m,g0=g.s;g=null;if(!m)return;p.style.scrollSnapType='';pg(Math.abs(d)>50?(d<0?1:0):Math.round(g0/p.clientWidth));const m2=x=>{x.stopPropagation();x.preventDefault()};addEventListener('click',m2,{capture:true,once:true});setTimeout(()=>removeEventListener('click',m2,true),80)};p.onpointerup=f;p.onpointerleave=e=>{if(g&&g.m)f(e);else g=null};
  relHome();icones()}
 A.pagina=n=>{const p=$('#pags');p.scrollTo({left:n*p.clientWidth,behavior:'smooth'})};
-function relHome(){if(!S||!$('#ob'))return;{const p=proximo(),t=textoAgora(p),b=$('.wqb'),l=S.tut<99?'':S.guia===p.id?'Ok':'Dica';if($('#ob').textContent!==t)$('#ob').textContent=t;if(b.textContent!==l){b.textContent=l;b.hidden=!l}}$('#dem').textContent=demol();$('#wad').innerHTML=`<small>${DIAS[S.cap][0]}</small>${parseInt(DIAS[S.cap][1])}`;$('#wev').innerHTML={1:'<b>Lara desaparecida</b>há 3 dias',2:'<b>Nenhum evento hoje</b>',3:'<b>demolição do cine</b>amanhã, 07:00'}[Math.floor(S.cap)]}
+function relHome(){if(!S||!$('#ob'))return;{const p=proximo(),t=textoAgora(p),b=$('.wqb'),l=S.tut<99?'':botaoDica(p)[1];if($('#ob').textContent!==t)$('#ob').textContent=t;if(b.textContent!==l){b.textContent=l;b.hidden=!l}}$('#dem').textContent=demol();$('#wad').innerHTML=`<small>${SEM(diaR())}</small>${diaR()}`;$('#wev').innerHTML={1:'<b>Lara desaparecida</b>há 3 dias',2:'<b>Nenhum evento hoje</b>',3:'<b>demolição do cine</b>amanhã, 07:00'}[Math.floor(S.cap)]}
 function inicio(){fecharPaineis();if(!V.length){zeraApp();home();return pg(0)}pararVid();foto1();const a=$('#app');a.style.transform='';a.className='cam fecha';V=[];ultimo='';$('#cel').classList.remove('emapp');setTimeout(()=>{if(!V.length)zeraApp()},260);home();salvar();agora()}
-function conta(a){if(!S)return 0;const nl=k=>S.chats[k]?.nl||0;switch(a){case'msgs':return chatsV().reduce((s,k)=>s+nl(k),0);case'rede':return nl('vertice')+nl('nada');case'quadro':return Object.keys(S.novas).length;case'email':return EMAILS.filter(e=>!e.spam&&emailOk(e)&&!S.lidos[e.id]).length;case'fone':return S.perd.filter(p=>!p.v).length+Object.entries(MAE_REC).filter(([k,m])=>m.c<=S.cap&&!S.fl['rec_'+k]).length;case'galeria':return S.cap===3&&!S.fl.viuNuvem?3:0}return 0}
+function conta(a){if(!S)return 0;const nl=k=>S.chats[k]?.nl||0;switch(a){case'msgs':return chatsV().reduce((s,k)=>s+nl(k),0);case'rede':return nl('vertice')+nl('nada');case'quadro':return Object.keys(S.novas).length;case'email':return EMAILS.filter(e=>!e.spam&&emailOk(e)&&!S.lidos[e.id]).length;case'fone':return S.perd.filter(p=>!p.v).length+Object.entries(MAE_REC).filter(([k,m])=>m.c<=S.cap&&!S.fl['rec_'+k]).length;case'arquivos':return S.fl.oculto&&S.cap===3&&!S.pistas.arquivo?1:0;case'galeria':return S.cap===3&&!S.fl.viuNuvem?3:0}return 0}
 A.recentes=()=>{if(pode())$('#multi').classList.contains('on')?A.limpo():multi()};
 
 /* ---------- qual é o próximo passo? (usado no objetivo fixo e no guia) ---------- */
 const seqPos=()=>{const al='101nnn',s=seq.join('');for(let n=6;n>0;n--)if(s.endsWith(al.slice(0,n)))return n;return 0};
-const nomeC=k=>k==='desc'?(S.fl.julia?'Júlia':'número desconhecido'):k==='mae'?'mãe da Lara':CONTATOS[k].n.split(' ')[0];
+let nomeC=k=>k==='desc'?(S.fl.julia?'Júlia':'número desconhecido'):k==='mae'?'mãe da Lara':CONTATOS[k].n.split(' ')[0];
 const R=(id,t,d,v,sel)=>({id,t,d,v,sel});
 const PF=(p,f,t)=>()=>R(p,t,'Toque no detalhe que brilha.',['galeria',['foto',f]],'#brilho');
 const COLHER={
@@ -95,8 +95,8 @@ const objetivo=()=>proximo().t;
 /* ---------- linha fixa “Agora” e o guia que aponta o próximo toque ---------- */
 /* tudo em uma linha só: o objetivo e, quando pedida, a dica no lugar dele. nada flutua sobre a tela */
 function textoAgora(p){const g=S.tut<99||S.guia===p.id;if(!g||p.sel==='#brilho'&&V.length&&V[V.length-1][0]==='foto')return p.t;return alvoGuia(p)[1]||p.t}
-const botaoDica=p=>S.tut<99?['pulatut','Pular']:S.guia===p.id?(meia(p)?['oque','Ver resposta']:['oque','Ok']):['oque','Dica'];
-function agora(){const e=$('#agora');if(!e)return;const on=S&&V.length&&!ocup;e.classList.toggle('on',!!on);if(!on)return;const p=proximo(),t=textoAgora(p),b=botaoDica(p),k=t+b;if(e.k===k)return;e.k=k;e.innerHTML=`<span><small>${S.guia===p.id&&S.tut>=99?'Dica':'Agora'}</small>${esc(t)}</span><button data-a="${b[0]}">${b[1]}</button>`;$('#cel').style.setProperty('--pb',`calc(${22+Math.max(46,e.offsetHeight)}px + var(--sb))`)}
+let botaoDica=p=>S.tut<99?['pulatut','Pular']:S.guia===p.id?(meia(p)?['oque','Ver resposta']:['oque','Ok']):['oque','Dica'];
+function agora(){const e=$('#agora');if(!e)return;const on=S&&V.length&&!ocup;e.classList.toggle('on',!!on);if(!on)return;const p=proximo(),t=textoAgora(p),b=botaoDica(p),k=t+b;if(e.k===k)return;e.k=k;e.innerHTML=`<span><small>${S.guia===p.id&&S.tut>=99?'Dica '+nivelD(p)+' de 3':'Agora'}</small>${esc(t)}</span><button data-a="${b[0]}">${b[1]}</button>`;$('#cel').style.setProperty('--pb',`calc(${22+Math.max(46,e.offsetHeight)}px + var(--sb))`)}
 function alvoGuia(p){const c=$('#cel'),at=x=>c.querySelector(x),v=V[V.length-1];
  if($('#multi').classList.contains('on')||$('#cc').classList.contains('on')||$('#nc').classList.contains('on'))return[null,''];
  if(!V.length){const pag=PG2.includes(p.v[0])?1:0,pp=$('#pags');if(pp&&!DOCK.includes(p.v[0])&&Math.round(pp.scrollLeft/pp.clientWidth)!==pag)return[at(`[data-a="pagina:${pag}"]`),'Passe para a outra página'];return[at(`#home .ic[data-k="${p.v[0]}"]`),`Abra ${APPS[p.v[0]][0]}`]}
@@ -110,7 +110,7 @@ function semAlvo(){document.querySelectorAll('.gui').forEach(e=>e.classList.remo
 function guia(){const tut=S&&S.tut<99&&S.fl.desbloq,on=S&&!ocup&&!ESC&&(tut||S.guia);if(!on)return semAlvo();
  const p=proximo();if(tut&&tem('bilhete','passagem')){S.tut=99;S.guia=0;salvar();semAlvo();agora();ilha('🔎','Você já sabe investigar','Se travar, toque em “Dica”');return}
  if(S.guia&&!tut&&(S.guia!==p.id||Date.now()>(guia.ate||0))){S.guia=0;semAlvo();agora();relHome();return}
- const [el]=alvoGuia(p);
+ const [el]=tut||guiaForte()?alvoGuia(p):[null];
  if(el&&el!==gEl){gEl=el;const r=el.getBoundingClientRect(),R0=el.closest('.rol'),q=R0&&R0.getBoundingClientRect();if(q&&(r.bottom>q.bottom-8||r.top<q.top+8))R0.scrollTop+=r.top+r.height/2-(q.top+q.height*.42)}
  document.querySelectorAll('.gui').forEach(e=>e!==el&&e.classList.remove('gui'));if(el&&!['brilho','bmesc'].includes(el.id)&&!el.classList.contains('esc'))el.classList.add('gui');agora()}
 setInterval(guia,260);
@@ -148,7 +148,7 @@ const EVS=[
  ['vigia',16,()=>S.cap===2&&nPistas(2)>=3,()=>{olhando(3200);aviso('✉️','(sem nome)','eu pedi com educação',['email',['mail','vigia']])}],
  ['oculto',18,()=>S.cap===2&&S.ded.q5&&S.feitas.desc2,()=>recebe('oculto')],
  ['apagar',26,()=>S.cap===3&&S.fl.app==='manteve'&&tem('carro')&&S.ded.q7,()=>apagarNaFrente()],
- ['toque3',16,()=>S.cap===3&&S.ded.q8&&!S.ded.q9,()=>{SOM.toc(3);vibrar([90,280,90,280,90]);S.perd.push({n:'3221-0417',k:'fixo',per:1,h:'hoje, '+hora(),d:'Telefone fixo'});aviso('☎️','3221-0417','Tocou três vezes e parou. Três, como sempre.',['fone'])}],
+ ['toque3',16,()=>S.cap===3&&S.ded.q8&&!S.ded.q9,()=>{SOM.toc(3);vibrar([90,280,90,280,90]);S.perd.push({n:'3221-0417',k:'fixo',per:1,h:quando(),d:'Telefone fixo'});aviso('☎️','3221-0417','Tocou três vezes e parou. Três, como sempre.',['fone'])}],
  ['susto',9,()=>S.cap===3&&tem('batidas')&&!S.guiaCaso,()=>susto()]
 ];
 let bat=0;
@@ -182,8 +182,9 @@ A.ltir=i=>{vaiPara(TERCA[i][4])};
 A.ltresp=o=>{if(o==='b'){S.fl.noite=1;SOM.pista();vibrar(40);confia('desc',6);ilha('🕯️','Noite reconstruída','A Lara não abandonou a Júlia')}else{SOM.err();ilha('🤔','Não bate',o==='a'?'A cama dela amanheceu feita':'Às 22:58 ele estava longe dali')}salvar();render()};
 
 /* ---------- busca ---------- */
+const corta=(t,n)=>{const c=[...t];return c.length<=n?t:c.slice(0,n).join('').replace(/\s+\S*$/,'')+'…'};
 const semAc=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');let bq='';
-function achar(t){const q=semAc(t.trim());if(q.length<2)return[];const o=[],ad=(ic,a,x,r)=>{const p=semAc(x).indexOf(q);if(p<0)return;const i=Math.max(0,p-28);o.push({ic,a,r,x:(i?'…':'')+esc(x.slice(i,p))+'<mark>'+esc(x.slice(p,p+q.length))+'</mark>'+esc(x.slice(p+q.length,p+60))})};
+function achar(t){const q=semAc(t.trim());if(q.length<2)return[];const o=[],ad=(ic,a,x,r)=>{const p=semAc(x).indexOf(q);if(p<0)return;const i=Math.max(0,p-28);o.push({ic,a,r,x:(i?'…':'')+esc(x.slice(i,p))+'<mark>'+esc(x.slice(p,p+q.length))+'</mark>'+esc(corta(x.slice(p+q.length),64))})};
  for(const k of[...chatsV(),'vertice','nada'])[...HIST[k],...chat(k).log].forEach(e=>{if(e[2]&&!['d','s'].includes(e[0])&&e[0][1]!=='s')ad('av:'+CONTATOS[k].av,CONTATOS[k].n+(e[1]?' · '+e[1]:''),e[2],[CONTATOS[k].dm?'rede':'msgs',['chat',k]])});
  EMAILS.filter(emailOk).forEach(e=>ad('✉️',e.de,e.as+'. '+e.b.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '),['email',['mail',e.id]]));
  NOTAS.forEach(n=>{if(!n.lock||S.fl.n1994)ad('📝',n.t,n.t+'. '+n.b.replace(/\n/g,' '),['notas',['nota',n.id]])});

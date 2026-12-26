@@ -9,9 +9,9 @@ A.pratende=()=>{const f=PR&&PR.abre;if(f){PR.abre=null;f()}};
 function diz(l,fim){let i=0;const p=PR,vai=()=>{if(PR!==p)return;clearTimeout(p.tt);calar();if(i>=l.length){p.vai=null;return fim()}const x=l[i++],af=$('#af');if(!af)return;const e=document.createElement('p'),v=x.startsWith('V: ');e.className=v?'v':x[0]==='('?'i':'';e.textContent=v?x.slice(3):x;af.append(e);while(af.children.length>5)af.firstChild.remove();const d=VOZ[x]?falar(x,1):0;if(!d)SOM.msg();p.tt=setTimeout(vai,d?d*1000+320:sig(700+x.length*40,1300,3800))};p.vai=vai;p.t0=Date.now();vai()}
 A.pravante=()=>{if(PR&&PR.vai&&Date.now()-(PR.t0||0)>400){PR.t0=Date.now();PR.vai()}};
 function opc(o){const b=$('#ao');if(!b)return;b.innerHTML=o.ops.map((x,i)=>`<button class="btn" data-a="press:${i}">${esc(x[0])}${x[2]?`<small>${esc(x[2])}</small>`:''}</button>`).join('');
- if(!o.seg||cfg.calmo)return;const r=$('#rl'),t=r.firstChild;r.hidden=false;let q=o.seg*10;PR.rl=setInterval(()=>{if(document.hidden)return;q--;t.style.width=q/o.seg*10+'%';if(q%10===0)bip(q<50?92:70,.09,'sine',.22,fxg,0,46);if(q<=0)A.press('x')},100)}
+ if(!o.seg||cfg.calmo)return;const r=$('#rl'),t=r.firstChild;r.hidden=false;let q=o.seg*10;PR.rl=setInterval(()=>{if(document.hidden)return;q--;t.style.width=q/o.seg*10+'%';r.dataset.s=Math.ceil(q/10)+' s';if(q%10===0)bip(q<50?92:70,.09,'sine',.22,fxg,0,46);if(q<=0)A.press('x')},100)}
 A.press=i=>{if(!PR)return;const o=PR.o;clearInterval(PR.rl);$('#rl')&&($('#rl').hidden=true);const z=i==='x',e=z?o.fimT:o.ops[+i];if(!e)return;S.escolhas++;$('#ao').innerHTML='';SOM.env();
- const id=z?e[0]:e[1],l=z?e[1]:[...(e[0][0]==='('||o.cls==='itf'?[]:['V: '+e[0]]),...(e[3]||[])];o.ao&&o.ao(id);salvar();[...l,...(o.dep||[])].forEach(x=>VOZ[x]&&buscar(x));diz([...l,...(o.dep||[])],()=>{const f=o.fim;PR=null;silencio=0;if(f)return f(id);fecharOver();musica();if(V.length)render();else home()})};
+ const id=z?e[0]:e[1],l=z?e[1]:[...(e[0][0]==='('||o.cls==='itf'?[]:['V: '+e[0]]),...(e[3]||[])];o.ao&&o.ao(id);salvar();const dp=z&&o.depT||o.dep||[];[...l,...dp].forEach(x=>VOZ[x]&&buscar(x));diz([...l,...dp],()=>{const f=o.fim;PR=null;silencio=0;if(f)return f(id);fecharOver();musica();if(V.length)render();else home()})};
 
 /* ---------- 1. a primeira ligação, antes de desbloquear ---------- */
 function primeiraLigacao(fim){pressao({t:'Número oculto',sub:'chamada recebida',toca:'Atender',im:'achado',seg:12,
@@ -41,12 +41,12 @@ PISTAS.confissao={n:'A ligação do Renan',i:'📞',d:'Ele contou como o golpe f
 PISTAS.lacre={n:'Portas lacradas',i:'⛓️',d:'O Cine Aurora foi lacrado por fora na quarta, às 6h. Olharam o prédio só da calçada.',c:3,x:1};N_PISTAS=Object.keys(PISTAS).length;
 EXTRAS.push({id:'x4',c:3,q:'Quem armou tudo contra a Lara?',p:[['confissao','emprestimo'],['confissao','planilha'],['confissao','reflexo'],['confissao','carro'],['confissao','vaga']],r:'O Renan. Ele fez o empréstimo no nome dela e ficou com o dinheiro. A Bia, presa na mesma dívida, indicou a Lara, instalou o espião e contou o horário do ônibus.'},
  {id:'x5',c:3,q:'Por que ela não consegue sair do cinema?',p:[['lacre','batidas'],['lacre','arquivo'],['lacre','ingresso'],['lacre','mudas']],r:'Ela entrou na terça à noite, com a chave do avô, para se esconder do Renan. Na quarta, às seis, os operários lacraram as portas por fora. Ninguém sabia que havia alguém lá dentro.'});
-function renan(){pressao({t:'Renan Vidal',sub:'o número oculto agora tem nome',im:'carro',toca:'Atender',seg:16,
- falas:['Chegou na linha doze. Meu nome é Renan Vidal. A voz é a mesma desde sexta.','A Lara precisava de dinheiro. Mandou documento, selfie e assinatura. Eu peguei oito mil e quatrocentos no nome dela.','O dinheiro ficou comigo. A dívida ficou com ela.','Com a Bia foi igual. Só que a Bia pagava trazendo gente.'],
+function renan(v2){pressao({t:'Renan Vidal',sub:'o número oculto agora tem nome',im:'carro',toca:'Atender',seg:20,
+ falas:v2?['De novo. Agora você responde.']:['Chegou na linha doze. Meu nome é Renan Vidal. A voz é a mesma desde sexta.','A Lara precisava de dinheiro. Mandou documento, selfie e assinatura. Eu peguei oito mil e quatrocentos no nome dela.','O dinheiro ficou comigo. A dívida ficou com ela.','Com a Bia foi igual. Só que a Bia pagava trazendo gente.'],
  ops:[['E a rodoviária?','rodo','',['Já chego lá.']],['Onde está a Lara?','onde','',['Se eu soubesse, eu não estava falando com você.']],['Eu estou gravando isso.','gravou','',['Grava. Amanhã eu subo até o terceiro andar e a gente ouve junto.']]],
- fimT:['mudo',['Ficou quieto. A Lara também ficava.']],
+ fimT:v2?['mudo',['Duas chances. Você ficou quieto nas duas. A Lara também ficava.']]:['perdeu',['Perdeu a fala. Eu ligo de novo em um minuto.','(a ligação cai)']],depT:v2?null:[],
  dep:['Na terça ela ia entregar tudo a uma promotora. A Bia me contou a hora e a plataforma.','Eu fui esperar. Ela viu o carro e sumiu.','Quando ela aparecer, eu chego primeiro. Boa noite, linha doze.','(a ligação cai)'],
- ao:id=>{S.fl.renanLig=id},fim:()=>{fecharOver();musica();darPista('confissao');if(V.length)render();else home()}})}
+ ao:id=>{S.fl.renanLig=id},fim:()=>{fecharOver();musica();if(S.fl.renanLig!=='perdeu')darPista('confissao');if(V.length)render();else home()}})}
 EVS.push(['renan',7,()=>S.cap===3&&S.ded.q8&&tem('linha12')&&!S.fl.vendeu,renan]);
 const _stT=TELAS.site;TELAS.site=id=>{if(id==='cine'&&S.cap===3)darPista('lacre');return _stT(id)};
 

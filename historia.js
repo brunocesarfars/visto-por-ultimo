@@ -55,7 +55,7 @@ HIST.mae.unshift(['d','domingo, 14 de abril'],['t','12:02','Fiz lasanha. A de be
 Object.assign(PISTAS,{
  bolsa:{n:'A bolsa perdida',i:'🎓',d:'A Lara perdeu a bolsa em 8 de março. Disse à mãe que estava tudo pago.',c:1.5,dica:'Nos e-mails de março há uma carta da faculdade.'},
  grupo:{n:'O link com o rosto dela',i:'🔗',d:'Marcos caiu no golpe por um link de 14 de abril: foto da Lara, “indicação: Lara M.”',c:1.5},
- camera:{n:'A foto das 23:51',i:'📷',d:'O seu teto. Tirada por este celular, em cima da sua mesa. Você não tocou nele.',c:1.5,x:1},
+ camera:{n:'A foto do teto',i:'📷',d:'O seu teto. Tirada por este celular, em cima da sua mesa. Você não tocou nele.',c:1.5,x:1},
  bibliofoto:{n:'A foto da biblioteca',i:'📚',d:'É a foto do link. A Lara nunca publicou. Só existia no celular dela e no de quem a tirou.',c:1.5,x:1},
  moto:{n:'Moto vermelha, 23:20',i:'🏍️',d:'Júlia viu um rapaz de boné olhar ônibus por ônibus na rodoviária.',c:2,x:1},
  patrocinio:{n:'O convênio',i:'🤝',d:'A Vértice paga o laboratório do jornal da faculdade. O contrato se renova em julho.',c:2.5,dica:'A Lara pesquisou o nome da faculdade junto com o da Vértice.'},

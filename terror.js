@@ -1,11 +1,11 @@
 /* ============ TERROR: o celular revida, mente e cobra ============ */
 const topo=()=>V.length?V[V.length-1]:[''];
-Object.assign(FOTOS,{abre:{t:'VID_1105',d:'Terça, 11 de junho, 22:36',leg:'0:19',hs:[],fx:'treme',src:()=>F('ultimo'),vid:[['LARA: “Tá gravando? Tá.”',2],['LARA: “Se você está vendo isso, aconteceu alguma coisa comigo.”',3.5],['LARA: “Está tudo aqui, neste celular. Tudo que eu descobri.”',3.5],['LARA: “Não confia em ninguém que estiver aqui dentro. Nem em quem chorar.”',4.5],['(um farol para do outro lado da rua)',2.4],['LARA: “Eu tenho que ir. Por favor. Não desliga.”',3]]}});
+Object.assign(FOTOS,{abre:{t:'VID_1105',d:'Terça, 11 de junho, 22:43',leg:'0:19',hs:[],fx:'treme',src:()=>F('ultimo'),vid:[['LARA: “Tá gravando? Tá.”',2],['LARA: “Se você está vendo isso, aconteceu alguma coisa comigo.”',3.5],['LARA: “Está tudo aqui, neste celular. Tudo que eu descobri.”',3.5],['LARA: “Não confia em ninguém que estiver aqui dentro. Nem em quem chorar.”',4.5],['(um farol para do outro lado da rua)',2.4],['LARA: “Eu tenho que ir. Por favor. Não desliga.”',3]]}});
 /* ---------- abertura: o vídeo dela ---------- */
-function videoAbre(fim){const fs=FOTOS.abre.vid.map(x=>textoVid(x[0]));let i=0,t=null,ac=1;silencio=1;musica();over(`<div class="tl vabre" data-a="vabre"><img src="${F('ultimo')}" alt=""><span class="rec"><i></i>22:36</span><p id="vat"></p><button class="pul" data-a="vpula">Pular</button></div>`);ruido(16,2600,.05);
+function videoAbre(fim){const fs=FOTOS.abre.vid.map(x=>textoVid(x[0]));let i=0,t=null,ac=1;silencio=1;musica();over(`<div class="tl vabre" data-a="vabre"><img src="${F('ultimo')}" alt=""><span class="rec"><i></i>22:43</span><p id="vat"></p><button class="pul" data-a="vpula">Pular</button></div>`);ruido(16,2600,.05);
  const sai=()=>{if(!ac)return;ac=0;clearTimeout(t);calar();SOM.chi();silencio=0;const e=$('.vabre');if(e)e.innerHTML='';setTimeout(()=>{musica();if(S&&!S.fl.desbloq)fim()},700)},vai=()=>{clearTimeout(t);if(i>=fs.length)return sai();const x=fs[i++],e=$('#vat');if(!e)return;e.textContent=x.replace(/[“”]/g,'');const d=VOZ[x]?falar(x):0;if(!d)bip(58,1.6,'sine',.25,fxg,0,40);t=setTimeout(vai,(d||2.2)*1000+450)};
  fs.forEach(x=>VOZ[x]&&buscar(x));A.vabre=vai;A.vpula=sai;t=setTimeout(vai,900)}
-const _gT=TELAS.galeria;TELAS.galeria=()=>{S.fl.wfv=1;return _gT().replace('<button data-a="ir:foto:ultimo"',`<button data-a="ir:foto:abre" aria-label="VID_1105"><img src="${F('ultimo')}" alt=""><em>▶ 0:19</em></button><button data-a="ir:foto:ultimo"`)};
+const _gT=TELAS.galeria;TELAS.galeria=()=>{S.fl.wfv=1;return _gT().replace('<button data-a="ir:foto:ultimo"',`<button data-a="ir:foto:abre" aria-label="VID_1105"><img src="${F('ultimo')}" alt=""><em>▶ ${FOTOS.abre.leg}</em></button><button data-a="ir:foto:ultimo"`)};
 
 /* ---------- som: silêncio para investigar, silêncio antes da ameaça ---------- */
 nivel.quieto=()=>S&&V.length&&['foto','mail','nota','site','quadro','grav','oculto','montar'].includes(topo()[0]);
@@ -51,7 +51,7 @@ CENAS.desc2.seg=10;CENAS.desc2.c.push({t:'',mudo:1,sil:1,se:()=>false,cf:-3,r:['
 let T10={};setInterval(()=>{if(!S||cfg.calmo||document.hidden)return;let id,seg,fim,b;
  if(L&&L.esp&&L.no.seg){id='L'+L.id;seg=L.no.seg;const o=$('#lo');if(!o)return;if(!o.querySelector('.rlg'))o.insertAdjacentHTML('afterbegin','<i class="rlg"><b></b></i>');b=o.querySelector('.rlg b');fim=()=>{const n=L.no;n.c.push(n.sil);lesc(n.c.length-1)}}
  else{if(ocup||ESC)return;const v=topo(),cu=v[0]==='chat'&&S.chats[v[1]]?.cur;if(!cu||cu.f!=='esc'||!CENAS[cu.id].seg)return;id=cu.id;seg=CENAS[id].seg;b=$('.esc .rlg b');fim=()=>escolher(v[1],CENAS[id].c.findIndex(o=>o.sil))}
- if(T10.id!==id)T10={id,q:seg*10};T10.q--;if(b)b.style.width=T10.q/seg*10+'%';if(T10.q%10===0)bip(T10.q<40?92:70,.09,'sine',.2,fxg,0,46);if(T10.q<=0){T10={id,q:1e9};fim()}},100);
+ if(T10.id!==id)T10={id,q:seg*10};T10.q--;if(b){b.style.width=T10.q/seg*10+'%';b.parentNode.dataset.s=Math.ceil(T10.q/10)+' s'}if(T10.q%10===0)bip(T10.q<40?92:70,.09,'sine',.2,fxg,0,46);if(T10.q<=0){T10={id,q:1e9};fim()}},100);
 
 /* ---------- o grupo e as contradições ---------- */
 CONTATOS.amigos={n:'Amigos da Lara 🕯️',full:'Bia, Caio e Téo',av:'amigos',g:1};AV.amigos=iniA('AL','#8a6420');CHATS2.push('amigos');VEJO.amigos=()=>S.cap>=1.5;
@@ -88,11 +88,11 @@ DONO.espia=DONO.montar='msgs';
 
 /* ---------- arquivos corrompidos ---------- */
 let QB=null;const QBF=()=>QB||(QB={o:[3,0,5,2,1,4],s:-1,t:Date.now()});
-const _ftQ=TELAS.foto;TELAS.foto=id=>{if(id!=='ingresso'||S.cap!==3||S.pistas.ingresso||S.fl.rest_ing)return _ftQ(id);const q=QBF();return cab('IMG corrompida',{v:1,s:'6 fragmentos fora de ordem'})+`<div class="qbz"><div class="qbg">${q.o.map((p,i)=>`<button class="${q.s===i?'s':''}" data-a="qb:${i}" aria-label="Fragmento ${i+1}" style="background-image:url('${foto('ingresso')}');background-position:${(p%2)*100}% ${(p/2|0)*50}%"></button>`).join('')}</div><p>Toque em dois pedaços para trocar de lugar.</p>${S.guia||Date.now()-q.t>45e3?'<button class="btn qbok" data-a="qbok">Montar sozinho</button>':''}</div>`};
+const _ftQ=TELAS.foto;TELAS.foto=id=>{if(id!=='ingresso'||S.cap!==3||S.pistas.ingresso||S.fl.rest_ing)return _ftQ(id);const q=QBF();return cab('IMG corrompida',{v:1,s:'6 fragmentos fora de ordem'})+`<div class="qbz"><div class="qbg">${q.o.map((p,i)=>`<button class="${q.s===i?'s':''}" data-a="qb:${i}" aria-label="Fragmento ${i+1}" style="background-image:url('${foto('ingresso')}');background-position:${(p%2)*100}% ${(p/2|0)*50}%"></button>`).join('')}</div><p>Toque em dois pedaços para trocar de lugar.</p>${guiaForte()||Date.now()-q.t>45e3?'<button class="btn qbok" data-a="qbok">Montar sozinho</button>':''}</div>`};
 A.qbok=()=>{QB=null;S.fl.rest_ing=1;SOM.pista();salvar();ultimo='';render()};
 A.qb=i=>{i=+i;const q=QBF();SOM.tec();if(q.s<0)q.s=i;else{[q.o[i],q.o[q.s]]=[q.o[q.s],q.o[i]];q.s=-1;if(q.o.every((p,j)=>p===j)){vibrar(60);return A.qbok()}}render()};
 const FRAG=[['22:33',['RODOVIARIA','NAO','PRA','VAI'],['NAO','VAI','PRA','RODOVIARIA']],['22:34',['desculpa','contei','fui eu','que'],['fui eu','que','contei','desculpa']]];let FR={n:0,s:[]};
-TELAS.montar=()=>{const f=FRAG[FR.n];return cab('Mensagem danificada',{v:1,s:`de Bia · terça, ${f[0]} · ${FR.n+1} de 2`})+`<div class="rol"><div class="pag mont"><p>O backup achou os pedaços, mas perdeu a ordem.</p><div class="bal apg">${FR.s.length?FR.s.map(i=>f[1][i]).join(' '):'…'}</div><div class="chips2">${f[1].map((w,i)=>`<button data-a="frag:${i}" ${FR.s.includes(i)?'disabled':''}>${w}</button>`).join('')}</div>${S.guia?'<button class="btn frok" data-a="frok">Montar sozinho</button>':''}</div></div>`};
+TELAS.montar=()=>{const f=FRAG[FR.n];return cab('Mensagem danificada',{v:1,s:`de Bia · terça, ${f[0]} · ${FR.n+1} de 2`})+`<div class="rol"><div class="pag mont"><p>O backup achou os pedaços, mas perdeu a ordem.</p><div class="bal apg">${FR.s.length?FR.s.map(i=>f[1][i]).join(' '):'…'}</div><div class="chips2">${f[1].map((w,i)=>`<button data-a="frag:${i}" ${FR.s.includes(i)?'disabled':''}>${w}</button>`).join('')}</div>${guiaForte()?'<button class="btn frok" data-a="frok">Montar sozinho</button>':''}</div></div>`};
 A.frok=()=>{vibrar(60);SOM.fio();FR={n:FR.n+1,s:[]};if(FR.n>1){FR={n:0,s:[]};S.fl.bia_rec=1;salvar();inicio();abrir('msgs',['chat','bia']);return}render()};
 A.frag=i=>{const f=FRAG[FR.n];FR.s.push(+i);SOM.tec();if(FR.s.length===f[1].length){if(FR.s.every((x,j)=>f[1][x]===f[2][j]))return A.frok();SOM.err();FR.s=[]}render()};
 EVS.find(e=>e[0]==='rec_bia')[3]=()=>{S.fl.frag=1;aviso('☁️','Backup da nuvem','2 mensagens apagadas voltaram danificadas.',['msgs',['montar']])};
@@ -104,7 +104,7 @@ const _msM=TELAS.msgs;TELAS.msgs=()=>S.cap===3&&S.fl.frag&&!S.fl.bia_rec?_msM().
 const _ntC=TELAS.nota;TELAS.nota=id=>notaR()||!NOTAS.some(n=>n.id===id)?TELAS.notas():id==='carta'&&!S.fl.leuCarta?cab('Nota',{v:1})+`<div class="rol"><div class="pag portao"><h2>“mãe (não mandar)”</h2><p>Ela escreveu isto numa quinta de madrugada e nunca mostrou a ninguém.</p><button class="btn ch lerc" data-a="lercarta">Ler mesmo assim</button><button class="btn" data-a="voltar">Deixar fechada</button></div></div>`:_ntC(id);
 A.lercarta=()=>{S.fl.leuCarta=1;S.escolhas++;SOM.des();salvar();render()};
 const _clC=calcular2;calcular2=function(sem){if(S.aviao&&!(S.fl.n1994&&!S.fl.oculto))return R('aviao','Escondido: ninguém vê você, ninguém fala com você','Desligue o modo avião em Ajustes para voltar a receber mensagens.',['ajustes'],'[data-a=aviao]');
- if(S.cap===1.5&&tem('grupo')&&!S.fl.leuCarta&&(sem||!chatsV().some(k=>S.chats[k]?.cur?.f==='esc')))return R('carta','O que ela nunca contou para a mãe?','Nas Notas, há uma carta que ela não mandou.',['notas',['nota','carta']],'.lerc'); if(S.cap===3&&S.ded.q8&&tem('arquivo')&&!S.ded.q9&&!tem('ingresso'))return COLHER.ingresso();
+ if(S.cap===1.5&&tem('grupo')&&!S.fl.leuCarta&&(sem||!chatsV().some(k=>!LEVE.includes(k)&&S.chats[k]?.cur?.f==='esc')))return R('carta','O que ela nunca contou para a mãe?','Nas Notas, há uma carta que ela não mandou.',['notas',['nota','carta']],'.lerc'); if(S.cap===3&&S.ded.q8&&tem('arquivo')&&!S.ded.q9&&!tem('ingresso'))return COLHER.ingresso();
  return _clC(sem)};
 
 /* ---------- a respiração, no fim do dia 2 ---------- */
