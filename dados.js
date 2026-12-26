@@ -287,6 +287,7 @@ const MAE_REC={
 /* ============ QUEM É A LARA (abertura) ============ */
 const LEMBRANCA=[
  ['nina','Mãe, grava isso: um dia eu vou assinar uma matéria que muda a vida de alguém. A Nina é testemunha.'],
+ ['avo','O vô dizia que o filme nunca acaba, só para. Eu ainda passo na frente do Cine Aurora e dou boa noite pra ele.'],
  ['bia','E eu tenho a Bia, que me aguenta desde a sexta série. Quem tem uma Bia não precisa ter medo de nada.'],
  ['noite','Tá, mãe, chega de áudio. Eu te amo. Deixa a luz da varanda acesa, que hoje eu chego tarde.']
 ];

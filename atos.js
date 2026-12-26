@@ -8,7 +8,7 @@ Object.assign(FOTOS,{
  biblio:{t:'IMG_1742',d:'Terça, 12 de março, 15:19',leg:'essa ninguém vai ver.',hs:[{x:.5,y:.42,r:.16,p:'bibliofoto',req:'grupo',cap:'Rindo, numa biblioteca. É a foto do link do Marcos. A Lara nunca publicou.'}],src:()=>F('biblio')},
  festa:{t:'IMG_2117',d:'Terça, 28 de maio, 20:15',leg:'dezenove velas, cabiam cinco',hs:[{x:.79,y:.57,r:.1,cap:'A Bia não tira a pulseira nem para soprar as velas.'}],src:()=>F('festa')},
  janela:{t:'IMG_2199',d:'Sábado, 8 de junho, 03:20',leg:'se eu dormir ele vem. se eu não dormir ele também vem.',hs:[],src:()=>F('janela')},
- teto:{t:'IMG_2215',d:'Hoje, 23:51',leg:'sem legenda',hs:[{x:.5,y:.4,r:.3,p:'camera',cap:'É o seu teto. A foto saiu deste celular, em cima da sua mesa, às 23:51. Você não tocou nele.'}],src:()=>F('teto')},
+ teto:{t:'IMG_2215',d:'Hoje, 23:51',leg:'câmera frontal',hs:[{x:.5,y:.4,r:.3,p:'camera',cap:'É o seu teto. A câmera da frente disparou sozinha, em cima da sua mesa, às 23:51. Você não tocou nele.'}],src:()=>F('teto')},
  rua48:{t:'IMG_2216',d:'Hoje, 00:37 · recebida por Bateria+',leg:'sem legenda',hs:[{x:.4,y:.4,r:.3,cap:'Rua das Acácias, vista da calçada do outro lado. A janela fechada, ao lado do lampião, é a sua.',flag:'viuRua48'}],src:()=>F('rua48')}
 });
 FOTOS.planilha.hs.push({x:.72,y:.772,r:.12,p:'lua',req:'batidas',cap:'Linha 12, coluna “indicador”: LUA-01. Não é girassol.'});
